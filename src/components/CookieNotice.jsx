@@ -21,7 +21,7 @@ export default function CookieNotice() {
           exit={{ opacity: 0, y: 16 }}
           role="region"
           aria-label="Cookie consent"
-          className="hidden md:block fixed bottom-6 left-5 z-40 max-w-xs rounded-[12px] bg-[#FFFFFF] p-4 shadow-xl border border-[#E4E0D6]"
+          className="hidden md:block fixed bottom-22 left-5 z-40 max-w-xs rounded-[12px] bg-[#FFFFFF] p-4 shadow-xl border border-[#E4E0D6]"
         >
           <p className="text-xs text-[#5B6B63] leading-relaxed">
             We use essential cookies to improve your browsing experience and remember preferences.
