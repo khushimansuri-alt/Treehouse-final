@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { SITE_ASSETS } from '../data/siteData';
 import { BRANCHES } from '../data/branchesData';
+import SocialLinks from './SocialLinks';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -10,7 +11,7 @@ export default function Footer() {
     <footer className="bg-[#0F3D2E] text-white pt-14 pb-24 border-t border-white/10">
       <div className="container-site">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: White Logo (56px, no box) & Mission */}
+          {/* Column 1: White Logo (56px, no box) & Socials */}
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-block" aria-label="Tree House High School Home">
               <img
@@ -22,34 +23,8 @@ export default function Footer() {
             <p className="text-sm text-white/80 leading-relaxed max-w-xs">
               Managed by Mira Education Trust (Est. 1993), nurturing confident and compassionate learners across CBSE, ICSE, IGCSE &amp; GSEB campuses.
             </p>
-            <div className="flex items-center gap-3 pt-1">
-              <a
-                href="https://www.instagram.com/reel/DeUiG-UIsP1/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/85 hover:bg-white hover:text-[#0F3D2E] transition-colors"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-              </a>
-              <a
-                href="https://www.facebook.com/treehousehighschoolkarvenagar"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/85 hover:bg-white hover:text-[#0F3D2E] transition-colors"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-              </a>
-              <a
-                href="https://www.youtube.com/watch?v=cKynYrEYNxI"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/85 hover:bg-white hover:text-[#0F3D2E] transition-colors"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>
-              </a>
+            <div className="pt-1">
+              <SocialLinks variant="dark" />
             </div>
           </div>
 

@@ -1,16 +1,14 @@
-# React + Vite
+# Tree House High School — React + Tailwind CSS Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Development & Build
+- `npm install` — install dependencies
+- `npm run dev` — start local dev server
+- `npm run build` — build production bundle in `dist/`
+- `npm run preview -- --port 4173` — preview production build
+- `npm run lint` — run `oxlint`
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Form Endpoint Configuration
+All forms route through `src/services/formService.js` and `src/config/campuses.js`:
+1. Set `VITE_FORM_ENDPOINT` in `.env` (e.g., Formspree, EmailJS, or your own REST API).
+2. Each submission includes `routedToEmail` and `routedToCampus` based on `CAMPUS_CONFIG` in `src/config/campuses.js`.
+3. Update campus email addresses, phone numbers, WhatsApp numbers, and coordinates in `src/config/campuses.js`.

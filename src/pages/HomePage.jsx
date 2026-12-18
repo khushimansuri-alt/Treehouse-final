@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -15,8 +15,6 @@ import {
   GraduationCap,
   HeartHandshake,
   MapPin,
-  MessageCircle,
-  Phone,
   Play,
   ShieldCheck,
   Sparkles,
@@ -24,6 +22,7 @@ import {
   X,
   ZoomIn,
 } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import {
   ACCREDITATIONS,
   AWARDS,
@@ -40,6 +39,8 @@ import AnimatedCounter from '../components/AnimatedCounter';
 import MagneticButton from '../components/MagneticButton';
 import { useDocumentMeta } from '../utils/useDocumentMeta';
 
+const CampusLeafletMap = lazy(() => import('../components/CampusLeafletMap'));
+
 const CITIES = ['All', 'Mumbai', 'Pune', 'Vadodara'];
 const GALLERY_FILTERS = ['All', 'Campus', 'Events', 'Sports', 'Activities'];
 
@@ -47,32 +48,32 @@ const WHY_TREEHOUSE = [
   {
     icon: Sparkles,
     title: 'Mira Education Trust (1993)',
-    text: 'Over three decades of trusted academic leadership across Maharashtra, Gujarat & Rajasthan.',
+    text: 'Three decades of academic leadership across Maharashtra, Gujarat, and Rajasthan.',
   },
   {
     icon: Compass,
     title: 'Integral Education',
-    text: 'Uniting the spirit of the East with the scientific temper of the West for holistic growth.',
+    text: 'Blending Eastern values with scientific temper for balanced holistic growth.',
   },
   {
     icon: Trophy,
-    title: '20+ Biweekly Activity Clubs',
-    text: 'Skating, taekwondo, yoga, chess, robotics, drama, music, and photography clubs.',
+    title: '20+ Activity Clubs',
+    text: 'Biweekly clubs in skating, taekwondo, yoga, chess, robotics, and music.',
   },
   {
     icon: ShieldCheck,
-    title: '24×7 CCTV & Campus Safety',
-    text: 'Verified campus staff, fire safety compliance, and secure supervised grounds.',
+    title: '24×7 CCTV & Safety',
+    text: 'Verified staff, fire safety compliance, and supervised campus grounds.',
   },
   {
     icon: BookOpen,
     title: '4 Recognized Boards',
-    text: 'Tailored pathways across CBSE, CISCE (ICSE), Cambridge (IGCSE), and GSEB & NIOS.',
+    text: 'Pathways across CBSE, CISCE (ICSE), Cambridge (IGCSE), and GSEB.',
   },
   {
     icon: HeartHandshake,
-    title: 'Parent–Teacher Partnership',
-    text: 'Regular Open House sessions and transparent communication with families.',
+    title: 'Parent Partnership',
+    text: 'Regular Open House sessions and transparent parent–teacher collaboration.',
   },
 ];
 
@@ -81,68 +82,51 @@ const CURRICULUM_STAGES = [
     stage: 'Pre-School',
     grades: 'Nursery • Jr. KG • Sr. KG',
     image: '/assets/gallery/baroda-gseb-first-day.webp',
-    description:
-      'Joyful play-way discovery, sensory motor development, and early phonics readiness.',
+    description: 'Play-way discovery, motor skills, and joyful phonics readiness.',
     link: '/curriculum/icse',
   },
   {
     stage: 'Primary Level',
     grades: 'Grades I – V',
     image: '/assets/hero/school-life-wide.webp',
-    description:
-      'Strong foundational literacy, numeracy, and biweekly activity club exploration.',
+    description: 'Foundational literacy, numeracy, and biweekly club exploration.',
     link: '/curriculum/icse',
   },
   {
     stage: 'Middle School',
     grades: 'Grades VI – VIII',
     image: '/assets/facilities/karvenagar-1.webp',
-    description:
-      'Conceptual depth, laboratory inquiry, Olympiad prep, and project-based learning.',
+    description: 'Laboratory inquiry, Olympiad prep, and project-based learning.',
     link: '/curriculum/cbse',
   },
   {
     stage: 'Secondary & Senior',
     grades: 'Grades IX – XI',
     image: '/assets/curriculum/igcse-prospectus-1.jpg',
-    description:
-      'Focused board readiness for CBSE, ICSE, IGCSE & GSEB with career guidance.',
+    description: 'Board readiness for CBSE, ICSE, IGCSE & GSEB with guidance.',
     link: '/curriculum/igcse',
   },
 ];
 
 const ADMISSION_STEPS = [
-  { step: '01', title: 'Online Enquiry', text: 'Submit your child’s details online or visit any campus office.' },
-  { step: '02', title: 'Prospectus Kit', text: 'Obtain the Admission Form & Prospectus Kit (INR 300/-).' },
-  { step: '03', title: 'Campus Tour', text: 'Explore classrooms, laboratories, and open sports grounds.' },
-  { step: '04', title: 'Student Interaction', text: 'Transparent, interaction-based admission with no entrance test.' },
-  { step: '05', title: 'Document Verification', text: 'Submit the 9 required documents to confirm enrollment.' },
+  { step: '01', title: 'Online Enquiry', text: 'Submit your child’s details online or at campus.' },
+  { step: '02', title: 'Prospectus Kit', text: 'Collect form & prospectus kit (INR 300/-).' },
+  { step: '03', title: 'Campus Tour', text: 'Visit classrooms, labs, and sports grounds.' },
+  { step: '04', title: 'Interaction', text: 'Informal student–parent interaction, no test.' },
+  { step: '05', title: 'Enrollment', text: 'Submit 9 required documents to confirm seat.' },
 ];
 
-const MAP_PINS = [
-  { slug: 'virar', label: 'Virar (CBSE)', city: 'Mumbai', x: '22%', y: '58%' },
-  { slug: 'vasai', label: 'Vasai (ICSE)', city: 'Mumbai', x: '24%', y: '65%' },
-  { slug: 'karvenagar', label: 'Karvenagar (ICSE)', city: 'Pune', x: '44%', y: '72%' },
-  { slug: 'kondhwa', label: 'Kondhwa (IGCSE)', city: 'Pune', x: '48%', y: '76%' },
-  { slug: 'shewalewadi', label: 'Shewalewadi', city: 'Pune', x: '52%', y: '71%' },
-  { slug: 'baroda-gseb', label: 'Baroda (GSEB)', city: 'Vadodara', x: '34%', y: '34%' },
-  { slug: 'baroda-cbse', label: 'Baroda (CBSE)', city: 'Vadodara', x: '39%', y: '37%' },
-];
-
-export default function HomePage({ onOpenEnquiry }) {
+export default function HomePage({ onOpenEnquiry, onOpenCampusSelector, onOpenBrochure }) {
   const [slide, setSlide] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
   const [cityFilter, setCityFilter] = useState('All');
-  const [campusSelectorOpen, setCampusSelectorOpen] = useState(false);
   const [activeAward, setActiveAward] = useState(0);
   const [videoModalUrl, setVideoModalUrl] = useState(null);
   const [expandedTestimonial, setExpandedTestimonial] = useState(null);
   const [galleryFilter, setGalleryFilter] = useState('All');
-  const [galleryLightbox, setGalleryLightbox] = useState(null);
-  const [selectedMapSlug, setSelectedMapSlug] = useState('virar');
+  const [galleryIdx, setGalleryIdx] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
 
-  // Quick Hero Enquiry state
   const [quickForm, setQuickForm] = useState({
     childName: '',
     mobile: '',
@@ -150,15 +134,6 @@ export default function HomePage({ onOpenEnquiry }) {
     studentClass: '',
   });
   const [quickSent, setQuickSent] = useState(false);
-
-  // Fee Structure Request state
-  const [feeForm, setFeeForm] = useState({
-    name: '',
-    phone: '',
-    campus: '',
-    studentClass: '',
-  });
-  const [feeSent, setFeeSent] = useState(false);
 
   const faqJsonLd = useMemo(
     () => ({
@@ -189,27 +164,33 @@ export default function HomePage({ onOpenEnquiry }) {
     return () => clearInterval(timer);
   }, [heroPaused]);
 
+  const filteredGallery =
+    galleryFilter === 'All'
+      ? GALLERY_SHOWCASE
+      : GALLERY_SHOWCASE.filter((g) => g.category === galleryFilter);
+
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setVideoModalUrl(null);
-        setGalleryLightbox(null);
-        setCampusSelectorOpen(false);
+        setGalleryIdx(null);
+      }
+      if (galleryIdx !== null) {
+        if (e.key === 'ArrowRight') {
+          setGalleryIdx((prev) => (prev + 1) % filteredGallery.length);
+        } else if (e.key === 'ArrowLeft') {
+          setGalleryIdx((prev) => (prev - 1 + filteredGallery.length) % filteredGallery.length);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [galleryIdx, filteredGallery.length]);
 
   const currentSlide = HERO_SLIDES[slide];
   const filteredBranches =
     cityFilter === 'All' ? BRANCHES : BRANCHES.filter((b) => b.city === cityFilter);
   const selectedAward = AWARDS[activeAward];
-  const selectedMapBranch = BRANCHES.find((b) => b.slug === selectedMapSlug) || BRANCHES[0];
-  const filteredGallery =
-    galleryFilter === 'All'
-      ? GALLERY_SHOWCASE
-      : GALLERY_SHOWCASE.filter((g) => g.category === galleryFilter);
 
   const handleAwardKeyDown = (e, idx) => {
     if (e.key === 'ArrowDown') {
@@ -246,7 +227,7 @@ export default function HomePage({ onOpenEnquiry }) {
 
   return (
     <div>
-      {/* 1. HERO (Max 40% left-only legibility gradient, 3-slide 6s pause-on-hover, Quick Enquiry) */}
+      {/* 1. HERO */}
       <section
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
@@ -266,29 +247,29 @@ export default function HomePage({ onOpenEnquiry }) {
               alt={currentSlide.headline}
               className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0F3D2E]/70 via-[#0F3D2E]/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0F3D2E]/65 via-[#0F3D2E]/30 to-transparent" />
           </motion.div>
         </AnimatePresence>
 
-        <div className="relative z-10 container-site py-14 lg:py-20">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
+        <div className="relative z-10 container-site py-12 lg:py-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 space-y-4">
               <span className="eyebrow text-[#C9A24B] block drop-shadow-sm">
                 {currentSlide.badge}
               </span>
-              <h1 className="font-display text-fluid-hero text-white max-w-[28ch] drop-shadow-sm">
+              <h1 className="text-fluid-hero text-white max-w-[28ch] drop-shadow-sm">
                 {currentSlide.headline}
               </h1>
-              <p className="max-w-[54ch] text-base sm:text-[17px] text-white/95 leading-[1.65] drop-shadow-sm">
+              <p className="max-w-[52ch] text-[15px] sm:text-base text-white/95 leading-[1.6] drop-shadow-sm">
                 {currentSlide.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <MagneticButton>
                   <button
                     type="button"
                     onClick={onOpenEnquiry}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-7 py-3.5 text-[14px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-6 py-3 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
                   >
                     <GraduationCap className="h-4 w-4" />
                     Apply for Admission
@@ -296,13 +277,13 @@ export default function HomePage({ onOpenEnquiry }) {
                 </MagneticButton>
                 <a
                   href="#campuses"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#0F3D2E]/45 px-7 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#0F3D2E] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#0F3D2E]/45 px-6 py-3 text-[13.5px] font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#0F3D2E] transition-colors"
                 >
                   Explore Campuses <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
 
-              <div className="pt-4 flex items-center gap-3">
+              <div className="pt-3 flex items-center gap-3">
                 <div className="flex items-center gap-1.5">
                   {HERO_SLIDES.map((s, idx) => (
                     <button
@@ -311,7 +292,7 @@ export default function HomePage({ onOpenEnquiry }) {
                       onClick={() => setSlide(idx)}
                       aria-label={`Slide ${idx + 1}`}
                       className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        slide === idx ? 'w-8 bg-[#C9A24B]' : 'w-2 bg-white/45 hover:bg-white/80'
+                        slide === idx ? 'w-7 bg-[#C9A24B]' : 'w-2 bg-white/45 hover:bg-white/80'
                       }`}
                     />
                   ))}
@@ -337,20 +318,18 @@ export default function HomePage({ onOpenEnquiry }) {
 
             {/* Desktop Quick Enquiry Card */}
             <div className="hidden lg:block lg:col-span-5">
-              <div className="rounded-[12px] bg-[#FFFFFF] p-7 text-[#14211B] shadow-2xl border border-[#E4E0D6]">
+              <div className="rounded-[12px] bg-[#FFFFFF] p-6 text-[#14211B] shadow-2xl border border-[#E4E0D6]">
                 <span className="eyebrow text-[#C8202F] block">Admissions 2027–28</span>
-                <h2 className="mt-1 font-display text-fluid-h3 text-[#14211B]">
-                  Quick Admission Enquiry
-                </h2>
-                <p className="mt-1 text-xs font-medium text-[#1F6B50]">
+                <h2 className="mt-1 text-fluid-h3 text-[#14211B]">Quick Admission Enquiry</h2>
+                <p className="mt-0.5 text-xs font-medium text-[#1F6B50]">
                   We call back within 1 working day.
                 </p>
 
                 {quickSent ? (
-                  <div className="mt-5 rounded-[12px] bg-[#F7F4EE] p-5 text-center border border-[#E4E0D6]">
+                  <div className="mt-4 rounded-[12px] bg-[#F7F4EE] p-5 text-center border border-[#E4E0D6]">
                     <CheckCircle2 className="mx-auto h-8 w-8 text-[#0F3D2E]" />
                     <p className="mt-2 font-semibold text-sm text-[#14211B]">
-                      Thank you! Our counsellor will call you within 1 working day.
+                      Thank you! We will call you within 1 working day.
                     </p>
                     <button
                       type="button"
@@ -358,7 +337,7 @@ export default function HomePage({ onOpenEnquiry }) {
                         setQuickSent(false);
                         setQuickForm({ childName: '', mobile: '', branch: '', studentClass: '' });
                       }}
-                      className="mt-3 text-xs font-semibold text-[#C8202F] hover:underline cursor-pointer"
+                      className="mt-2 text-xs font-semibold text-[#C8202F] hover:underline cursor-pointer"
                     >
                       New Enquiry
                     </button>
@@ -369,7 +348,7 @@ export default function HomePage({ onOpenEnquiry }) {
                       e.preventDefault();
                       setQuickSent(true);
                     }}
-                    className="mt-4 space-y-3"
+                    className="mt-4 space-y-2.5"
                   >
                     <input
                       type="text"
@@ -377,23 +356,23 @@ export default function HomePage({ onOpenEnquiry }) {
                       value={quickForm.childName}
                       onChange={(e) => setQuickForm({ ...quickForm, childName: e.target.value })}
                       placeholder="Student's Full Name *"
-                      className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+                      className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
                     />
                     <input
                       type="tel"
                       required
-                      pattern="[0-9+\-\s]{10,15}"
+                      pattern="[6-9][0-9]{9}"
                       value={quickForm.mobile}
                       onChange={(e) => setQuickForm({ ...quickForm, mobile: e.target.value })}
-                      placeholder="Parent Mobile Number *"
-                      className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+                      placeholder="10-digit Mobile Number *"
+                      className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
                     />
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5">
                       <select
                         required
                         value={quickForm.branch}
                         onChange={(e) => setQuickForm({ ...quickForm, branch: e.target.value })}
-                        className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+                        className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3 py-2 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
                       >
                         <option value="">Campus *</option>
                         {BRANCHES.map((b) => (
@@ -406,10 +385,10 @@ export default function HomePage({ onOpenEnquiry }) {
                         required
                         value={quickForm.studentClass}
                         onChange={(e) => setQuickForm({ ...quickForm, studentClass: e.target.value })}
-                        className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+                        className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3 py-2 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
                       >
                         <option value="">Grade *</option>
-                        {['Nursery', 'Jr. KG', 'Sr. KG', 'I – V', 'VI – VIII', 'IX – XI'].map((g) => (
+                        {['Nursery', 'Jr. KG', 'Sr. KG', 'I – V', 'VI – VIII', 'IX – XII'].map((g) => (
                           <option key={g} value={g}>
                             {g}
                           </option>
@@ -418,7 +397,7 @@ export default function HomePage({ onOpenEnquiry }) {
                     </div>
                     <button
                       type="submit"
-                      className="w-full rounded-full bg-[#C8202F] py-3 text-[14px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
+                      className="w-full rounded-full bg-[#C8202F] py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
                     >
                       Request Callback
                     </button>
@@ -430,7 +409,7 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* 2. FACTS STRIP (Lucide icon above each number + thin vertical dividers) */}
+      {/* 2. FACTS STRIP */}
       <section className="bg-[#F7F4EE] border-b border-[#E4E0D6]">
         <div className="container-site">
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E4E0D6]">
@@ -440,61 +419,59 @@ export default function HomePage({ onOpenEnquiry }) {
               { icon: BookOpen, target: 4, pad: true, suffix: '', label: 'Academic Boards', sub: 'CBSE • ICSE • IGCSE • GSEB' },
               { icon: Award, target: 10, pad: false, suffix: '+', label: 'Honours & Awards', sub: 'UNICEF, UNEP & National' },
             ].map((st) => (
-              <div key={st.label} className="py-7 px-4 lg:px-8 first:pl-0">
-                <st.icon className="h-5 w-5 text-[#1F6B50] mb-2" />
-                <p className="font-display text-fluid-stat text-[#0F3D2E]">
+              <div key={st.label} className="py-6 px-4 lg:px-7 first:pl-0">
+                <st.icon className="h-4 w-4 text-[#1F6B50] mb-1.5" strokeWidth={1.75} />
+                <p className="text-fluid-stat text-[#0F3D2E]">
                   <AnimatedCounter target={st.target} padZero={st.pad} suffix={st.suffix} />
                 </p>
                 <p className="mt-1 eyebrow text-[#C8202F]">{st.label}</p>
-                <p className="mt-0.5 text-xs text-[#5B6B63]">{st.sub}</p>
+                <p className="mt-0.5 text-[12.5px] text-[#5B6B63]">{st.sub}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. WHY TREE HOUSE (48px green-tint icon circle + hover lift & border) */}
+      {/* 3. WHY TREE HOUSE */}
       <section className="section-pad bg-[#FFFFFF]">
         <div className="container-site">
-          <div className="max-w-2xl mb-10">
+          <div className="max-w-2xl mb-8">
             <span className="eyebrow text-[#C9A24B] block">Why Choose Us</span>
-            <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B] max-w-[30ch]">
+            <h2 className="mt-1.5 text-fluid-h2 text-[#14211B] max-w-[30ch]">
               Built on Academic Rigour &amp; Joyful Discovery
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_TREEHOUSE.map((item) => (
               <div
                 key={item.title}
                 className="h-full rounded-[12px] bg-[#F7F4EE] p-6 border border-[#E4E0D6] transition-all duration-200 hover:-translate-y-1 hover:border-[#1F6B50] hover:shadow-md"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0F3D2E]/10 text-[#0F3D2E] mb-4">
-                  <item.icon className="h-5 w-5" />
+                  <item.icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
-                <h3 className="font-display text-fluid-h3 text-[#14211B]">{item.title}</h3>
-                <p className="mt-2 text-[15px] text-[#5B6B63] leading-[1.65] max-w-[60ch]">
-                  {item.text}
-                </p>
+                <h3 className="text-fluid-h3 text-[#14211B]">{item.title}</h3>
+                <p className="mt-1.5 text-[14.5px] text-[#5B6B63] leading-[1.6]">{item.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* A. FACILITIES GRID (4 x 2 on desktop) */}
+      {/* A. FACILITIES GRID */}
       <section className="section-pad bg-[#F7F4EE] border-y border-[#E4E0D6]">
         <div className="container-site">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <span className="eyebrow text-[#C8202F] block">Campus Infrastructure</span>
-              <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
+              <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">
                 Facilities Designed for Growth
               </h2>
             </div>
             <Link
               to="/branches/virar/facilities"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0F3D2E] hover:text-[#C8202F]"
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0F3D2E] hover:text-[#C8202F]"
             >
               Explore Facilities <ArrowRight className="h-4 w-4" />
             </Link>
@@ -516,7 +493,7 @@ export default function HomePage({ onOpenEnquiry }) {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F3D2E]/85 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-4 right-4 font-display text-base font-semibold text-white">
+                <span className="absolute bottom-3 left-4 right-4 text-sm font-semibold text-white">
                   {fac.label}
                 </span>
               </Link>
@@ -525,31 +502,38 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* 4. ABOUT WITH CLEAN PHOTO PAIR */}
+      {/* 4. ABOUT (Concise copy + 3 highlight chips) */}
       <section className="section-pad bg-[#FFFFFF]">
         <div className="container-site">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-6 space-y-4">
               <span className="eyebrow text-[#C8202F] block">About Tree House High School</span>
-              <h2 className="font-display text-fluid-h2 text-[#14211B] max-w-[30ch]">
+              <h2 className="text-fluid-h2 text-[#14211B] max-w-[30ch]">
                 Integral Education for Knowledge, Ananda &amp; Existence
               </h2>
-              <p className="text-[#5B6B63] max-w-[60ch]">
-                Established in <strong>1993</strong>, <strong>Mira Education Trust</strong> manages Kindergarten, Primary, Secondary, and Higher Secondary schools across Maharashtra, Gujarat, and Rajasthan — uniting the spirit of the East with the scientific temper of the West.
+              <p className="text-[15px] text-[#5B6B63] max-w-[56ch]">
+                Established in <strong>1993</strong> by <strong>Mira Education Trust</strong>, our schools across Maharashtra, Gujarat, and Rajasthan unite Eastern values with scientific temper and modern infrastructure.
               </p>
-              <p className="text-[#5B6B63] max-w-[60ch]">
-                We offer quality school education with world-class infrastructure facilities, open sports playgrounds, and dedicated mentorship so every child develops confidence and a lifelong love of learning.
-              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {['Est. 1993', '4 Academic Boards', '24×7 CCTV Safety'].map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full bg-[#F7F4EE] border border-[#E4E0D6] px-3.5 py-1 text-xs font-semibold text-[#0F3D2E]"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <Link
                   to="/introduction"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-7 py-3 text-[14px] font-semibold text-white hover:bg-[#A81A27] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-6 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors"
                 >
-                  Read Introduction <ArrowRight className="h-4 w-4" />
+                  Read more <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/our-aim"
-                  className="text-[14px] font-semibold text-[#0F3D2E] underline underline-offset-8 decoration-[#C9A24B] decoration-2 hover:text-[#C8202F]"
+                  className="text-[13.5px] font-semibold text-[#0F3D2E] underline underline-offset-8 decoration-[#C9A24B] decoration-2 hover:text-[#C8202F]"
                 >
                   Vision &amp; Our Aim
                 </Link>
@@ -557,23 +541,23 @@ export default function HomePage({ onOpenEnquiry }) {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-2 gap-4 items-center">
-              <div className="overflow-hidden rounded-[12px] aspect-[3/4] bg-[#E4E0D6]">
+              <div className="overflow-hidden rounded-[12px] aspect-[4/3] bg-[#E4E0D6]">
                 <img
                   src={SITE_ASSETS.aboutImage}
                   alt="Students at Tree House High School"
                   loading="lazy"
-                  width={400}
-                  height={533}
+                  width={480}
+                  height={360}
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-[12px] aspect-[3/4] bg-[#E4E0D6] mt-6">
+              <div className="overflow-hidden rounded-[12px] aspect-[4/3] bg-[#E4E0D6] mt-6">
                 <img
                   src={SITE_ASSETS.schoolLifeWide}
                   alt="Classroom learning at Tree House High School"
                   loading="lazy"
-                  width={400}
-                  height={533}
+                  width={480}
+                  height={360}
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -588,26 +572,24 @@ export default function HomePage({ onOpenEnquiry }) {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
             <div className="lg:col-span-5 space-y-4">
               <span className="eyebrow text-[#C9A24B] block">National Spotlight</span>
-              <h2 className="font-display text-fluid-h2 text-white max-w-[28ch]">
+              <h2 className="text-fluid-h2 text-white max-w-[28ch]">
                 Pariksha Pe Charcha with PM Narendra Modi
               </h2>
-              <p className="text-white/85 max-w-[60ch]">
-                A proud moment for the TreeHouse family: <strong>Kenny Patel (Class 10th)</strong> from{' '}
-                <strong>Tree House High School, Gujarat (GSEB Board)</strong> interacted directly with Prime Minister{' '}
-                <strong>Shri Narendra Modi</strong> on overcoming exam stress and effective revision.
+              <p className="text-[15px] text-white/85 max-w-[54ch]">
+                Class 10 student <strong>Kenny Patel</strong> (Baroda GSEB) interacted with Hon’ble PM <strong>Shri Narendra Modi</strong> on exam stress and effective revision strategies.
               </p>
               <div className="pt-2 flex flex-wrap gap-3">
                 <a
                   href="https://www.youtube.com/watch?v=fsZlCxShXvA&feature=youtu.be"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-6 py-3 text-[14px] font-semibold text-white hover:bg-[#A81A27] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-6 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors"
                 >
                   Watch Interaction <ExternalLink className="h-4 w-4" />
                 </a>
                 <Link
                   to="/news-articles"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-[14px] font-semibold text-white hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-2.5 text-[13.5px] font-semibold text-white hover:bg-white/10 transition-colors"
                 >
                   Media Highlights
                 </Link>
@@ -635,7 +617,7 @@ export default function HomePage({ onOpenEnquiry }) {
                 </div>
                 <div className="absolute bottom-5 left-6 right-6">
                   <span className="eyebrow text-[#C9A24B] block">Click to Play Video</span>
-                  <p className="mt-1 font-display text-fluid-h3 text-white">
+                  <p className="mt-1 text-fluid-h3 text-white">
                     ABP SmartEd Conclave 2026 • The Future of Education
                   </p>
                 </div>
@@ -645,22 +627,20 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* 6. AWARDS TIMELINE (Green-tint active row, 18px serif year, 14px row padding) */}
+      {/* 6. AWARDS TIMELINE */}
       <section className="section-pad bg-[#FFFFFF] border-b border-[#E4E0D6]">
         <div className="container-site">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <span className="eyebrow text-[#C9A24B] block">Awards &amp; Recognition</span>
-              <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
-                A Legacy Honoured Globally
-              </h2>
+              <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">A Legacy Honoured Globally</h2>
             </div>
-            <p className="text-sm text-[#5B6B63] max-w-sm">
-              Hover, click, or use arrow keys across our milestones from 2004 to 2010.
+            <p className="text-[13px] text-[#5B6B63]">
+              Hover, click, or use arrow keys across milestones (2004–2010).
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
             <div className="lg:col-span-6 lg:sticky lg:top-24">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -677,16 +657,14 @@ export default function HomePage({ onOpenEnquiry }) {
                       alt={selectedAward.title}
                       className="h-full w-full object-cover"
                     />
-                    <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-[#0F3D2E]/90 px-3.5 py-1 text-xs font-semibold text-[#C9A24B]">
+                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 rounded-full bg-[#0F3D2E]/90 px-3 py-1 text-xs font-semibold text-[#C9A24B]">
                       <Award className="h-3.5 w-3.5" />
                       <span>{selectedAward.year}</span>
                     </div>
                   </div>
-                  <div className="p-6">
+                  <div className="p-5">
                     <span className="eyebrow text-[#C8202F] block">{selectedAward.org}</span>
-                    <h3 className="mt-1.5 font-display text-fluid-h3 text-[#14211B]">
-                      {selectedAward.title}
-                    </h3>
+                    <h3 className="mt-1 text-fluid-h3 text-[#14211B]">{selectedAward.title}</h3>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -716,15 +694,15 @@ export default function HomePage({ onOpenEnquiry }) {
                   >
                     <div className="flex items-baseline gap-4">
                       <span
-                        className={`font-display text-[18px] font-semibold w-14 shrink-0 ${
+                        className={`font-display text-[18px] w-14 shrink-0 ${
                           isActive ? 'text-[#C8202F]' : 'text-[#5B6B63]'
                         }`}
                       >
                         {award.year}
                       </span>
                       <div>
-                        <p className="text-[15px] font-semibold text-[#14211B]">{award.title}</p>
-                        <p className="text-xs text-[#5B6B63]">{award.org}</p>
+                        <p className="text-[14.5px] font-semibold text-[#14211B]">{award.title}</p>
+                        <p className="text-[12.5px] text-[#5B6B63]">{award.org}</p>
                       </div>
                     </div>
                     <ArrowRight
@@ -740,13 +718,13 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* 7. CURRICULUM BY STAGE (4 equal photo-topped cards, min 15px text) */}
+      {/* 7. CURRICULUM BY STAGE */}
       <section className="section-pad bg-[#F7F4EE] border-b border-[#E4E0D6]">
         <div className="container-site">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <span className="eyebrow text-[#C8202F] block">Academic Pathways</span>
-              <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
+              <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">
                 Curriculum by Learning Stage
               </h2>
             </div>
@@ -755,7 +733,7 @@ export default function HomePage({ onOpenEnquiry }) {
                 <Link
                   key={b}
                   to={`/curriculum/${b.toLowerCase()}`}
-                  className="rounded-full border border-[#E4E0D6] bg-white px-4 py-2 text-[13px] font-semibold text-[#14211B] hover:border-[#0F3D2E] transition-colors"
+                  className="rounded-full border border-[#E4E0D6] bg-white px-4 py-1.5 text-[13px] font-semibold text-[#14211B] hover:border-[#0F3D2E] transition-colors"
                 >
                   {b} Board
                 </Link>
@@ -763,13 +741,13 @@ export default function HomePage({ onOpenEnquiry }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CURRICULUM_STAGES.map((stage) => (
               <div
                 key={stage.stage}
                 className="flex flex-col overflow-hidden rounded-[12px] bg-[#FFFFFF] border border-[#E4E0D6] hover:shadow-md transition-shadow"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#E4E0D6]">
+                <div className="aspect-[4/3] overflow-hidden bg-[#E4E0D6]">
                   <img
                     src={stage.image}
                     alt={stage.stage}
@@ -777,21 +755,19 @@ export default function HomePage({ onOpenEnquiry }) {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <span className="eyebrow text-[#C9A24B] block">{stage.grades}</span>
-                    <h3 className="mt-1.5 font-display text-fluid-h3 text-[#14211B]">
-                      {stage.stage}
-                    </h3>
-                    <p className="mt-2 text-[15px] text-[#5B6B63] leading-[1.6] line-clamp-2">
+                    <h3 className="mt-1 text-fluid-h3 text-[#14211B]">{stage.stage}</h3>
+                    <p className="mt-1.5 text-[14.5px] text-[#5B6B63] leading-[1.55] line-clamp-2">
                       {stage.description}
                     </p>
                   </div>
                   <Link
                     to={stage.link}
-                    className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#C8202F] hover:text-[#0F3D2E]"
+                    className="mt-4 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#C8202F] hover:text-[#0F3D2E]"
                   >
-                    Explore Stage <ArrowRight className="h-4 w-4" />
+                    Explore Stage <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -800,20 +776,18 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* B. ACCREDITATION STRIP (Grayscale -> Colour on hover) */}
-      <section className="py-10 bg-[#FFFFFF] border-b border-[#E4E0D6]">
+      {/* B. ACCREDITATION STRIP */}
+      <section className="py-8 bg-[#FFFFFF] border-b border-[#E4E0D6]">
         <div className="container-site">
-          <p className="eyebrow text-center text-[#5B6B63] mb-6">
-            Affiliated &amp; Recognised By
-          </p>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7 items-center">
+          <p className="eyebrow text-center text-[#5B6B63] mb-5">Affiliated &amp; Recognised By</p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7 items-center">
             {ACCREDITATIONS.map((acc) => (
               <div
                 key={acc.name}
                 title={acc.sub}
-                className="group rounded-[12px] border border-[#E4E0D6] bg-[#F7F4EE] px-3 py-3 text-center grayscale hover:grayscale-0 hover:border-[#0F3D2E] hover:bg-white transition-all"
+                className="group rounded-[12px] border border-[#E4E0D6] bg-[#F7F4EE] px-3 py-2.5 text-center grayscale hover:grayscale-0 hover:border-[#0F3D2E] hover:bg-white transition-all"
               >
-                <p className="font-display text-sm font-semibold text-[#0F3D2E] group-hover:text-[#C8202F]">
+                <p className="text-sm font-semibold text-[#0F3D2E] group-hover:text-[#C8202F]">
                   {acc.name}
                 </p>
                 <p className="text-[11px] text-[#5B6B63] truncate">{acc.sub}</p>
@@ -823,15 +797,13 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* 8. CAMPUSES GRID (4 + 3 + 8th "Find Your Nearest" card) */}
+      {/* 8. CAMPUSES GRID (4 + 3 + 8th Card) */}
       <section id="campuses" className="section-pad bg-[#FFFFFF]">
         <div className="container-site">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <span className="eyebrow text-[#C9A24B] block">7 Campuses Across India</span>
-              <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
-                Explore Our Schools
-              </h2>
+              <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">Explore Our Schools</h2>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -840,7 +812,7 @@ export default function HomePage({ onOpenEnquiry }) {
                   key={city}
                   type="button"
                   onClick={() => setCityFilter(city)}
-                  className={`rounded-full px-5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                  className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                     cityFilter === city
                       ? 'bg-[#0F3D2E] text-white'
                       : 'bg-[#F7F4EE] text-[#14211B] border border-[#E4E0D6] hover:border-[#0F3D2E]'
@@ -852,7 +824,7 @@ export default function HomePage({ onOpenEnquiry }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {filteredBranches.map((branch) => (
               <article
                 key={branch.slug}
@@ -872,20 +844,18 @@ export default function HomePage({ onOpenEnquiry }) {
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <p className="flex items-center gap-1 text-xs font-medium text-[#5B6B63]">
+                    <p className="flex items-center gap-1 text-[12.5px] text-[#5B6B63]">
                       <MapPin className="h-3.5 w-3.5 text-[#C8202F] shrink-0" />
                       <span className="truncate">{branch.region}</span>
                     </p>
-                    <h3 className="mt-1.5 font-display text-fluid-h3 text-[#14211B]">
-                      {branch.shortName}
-                    </h3>
+                    <h3 className="mt-1 text-fluid-h3 text-[#14211B]">{branch.shortName}</h3>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-[#E4E0D6] flex items-center justify-between">
-                    <span className="text-xs text-[#5B6B63]">{branch.city}</span>
+                    <span className="text-[12.5px] text-[#5B6B63]">{branch.city}</span>
                     <Link
                       to={`/branches/${branch.slug}`}
-                      className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#C8202F] hover:text-[#0F3D2E]"
+                      className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#C8202F] hover:text-[#0F3D2E]"
                     >
                       Explore <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -894,24 +864,21 @@ export default function HomePage({ onOpenEnquiry }) {
               </article>
             ))}
 
-            {/* 8th Slot: Find Your Nearest Campus */}
             {cityFilter === 'All' && (
               <div className="flex flex-col justify-between rounded-[12px] bg-[#0F3D2E] p-6 text-white">
-                <div className="space-y-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-[#C9A24B]">
+                <div className="space-y-2.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-[#C9A24B]">
                     <Building2 className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-fluid-h3 text-white">
-                    Not sure which campus?
-                  </h3>
-                  <p className="text-sm text-white/80 leading-relaxed">
-                    Compare boards and locations across Mumbai, Pune, and Vadodara to find your nearest school.
+                  <h3 className="text-fluid-h3 text-white">Not sure which campus?</h3>
+                  <p className="text-[14px] text-white/80 leading-relaxed">
+                    Compare boards and locations across Mumbai, Pune, and Vadodara.
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setCampusSelectorOpen(true)}
-                  className="mt-6 w-full rounded-full bg-[#C8202F] py-3 text-[14px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
+                  onClick={onOpenCampusSelector}
+                  className="mt-5 w-full rounded-full bg-[#C8202F] py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
                 >
                   Find Your Nearest
                 </button>
@@ -921,267 +888,112 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* C. INTERACTIVE CAMPUS MAP (7 Pins) */}
+      {/* C. REAL LEAFLET INTERACTIVE CAMPUS MAP */}
       <section className="section-pad bg-[#F7F4EE] border-y border-[#E4E0D6]">
         <div className="container-site">
-          <div className="mb-10">
-            <span className="eyebrow text-[#C8202F] block">Regional Presence</span>
-            <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
-              Interactive Campus Locator
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
-            {/* Interactive Regional Pin Map */}
-            <div className="lg:col-span-7 relative aspect-[16/10] rounded-[12px] bg-[#0F3D2E] overflow-hidden border border-[#E4E0D6] p-6">
-              <svg viewBox="0 0 600 360" className="h-full w-full opacity-20" aria-hidden="true">
-                <path
-                  d="M80,40 Q220,20 340,90 T520,160 Q480,280 320,330 T110,240 Z"
-                  fill="none"
-                  stroke="#C9A24B"
-                  strokeWidth="2"
-                  strokeDasharray="6 6"
-                />
-                <circle cx="220" cy="130" r="65" fill="#1F6B50" opacity="0.4" />
-                <circle cx="145" cy="220" r="55" fill="#1F6B50" opacity="0.4" />
-                <circle cx="290" cy="265" r="65" fill="#1F6B50" opacity="0.4" />
-              </svg>
-              <div className="absolute top-4 left-5 text-xs font-semibold uppercase tracking-wider text-[#C9A24B]">
-                Click a campus pin (Gujarat &amp; Maharashtra)
+          <Suspense
+            fallback={
+              <div className="h-[340px] rounded-[12px] bg-[#E4E0D6] animate-pulse flex items-center justify-center text-sm text-[#5B6B63]">
+                Loading interactive campus map...
               </div>
-
-              {MAP_PINS.map((pin) => {
-                const active = selectedMapSlug === pin.slug;
-                return (
-                  <button
-                    key={pin.slug}
-                    type="button"
-                    onClick={() => setSelectedMapSlug(pin.slug)}
-                    style={{ left: pin.x, top: pin.y }}
-                    aria-label={`Select ${pin.label}`}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-lg transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#C8202F] text-white scale-110 z-20'
-                        : 'bg-white text-[#0F3D2E] hover:bg-[#C9A24B] hover:text-[#0F3D2E] z-10'
-                    }`}
-                  >
-                    <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    <span className="hidden sm:inline whitespace-nowrap">{pin.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Selected Campus Pin Card */}
-            <div className="lg:col-span-5 rounded-[12px] bg-[#FFFFFF] p-7 border border-[#E4E0D6] space-y-4">
-              <span className="eyebrow text-[#C8202F] block">{selectedMapBranch.board}</span>
-              <h3 className="font-display text-fluid-h3 text-[#14211B]">
-                {selectedMapBranch.name}
-              </h3>
-              <p className="text-sm text-[#5B6B63]">{selectedMapBranch.address}</p>
-              <p className="flex items-center gap-2 text-sm font-semibold text-[#14211B]">
-                <Phone className="h-4 w-4 text-[#C8202F]" />
-                {selectedMapBranch.phones.join(' / ')}
-              </p>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  to={`/branches/${selectedMapBranch.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3D2E] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#1F6B50] transition-colors"
-                >
-                  View Campus <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    selectedMapBranch.mapQuery
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E0D6] px-5 py-2.5 text-[13px] font-semibold text-[#14211B] hover:border-[#0F3D2E]"
-                >
-                  Directions <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
+            }
+          >
+            <CampusLeafletMap />
+          </Suspense>
         </div>
       </section>
 
-      {/* 9. ADMISSION IN 5 STEPS */}
+      {/* 9. ADMISSION IN 5 STEPS + D. FEE STRUCTURE DOWNLOAD TRIGGER */}
       <section className="section-pad bg-[#FFFFFF]">
-        <div className="container-site">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div>
-              <span className="eyebrow text-[#C8202F] block">Admissions 2027–28</span>
-              <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
-                Admission in Five Simple Steps
-              </h2>
-            </div>
-            <Link
-              to="/admission"
-              className="text-[14px] font-semibold text-[#0F3D2E] underline underline-offset-8 decoration-[#C9A24B] decoration-2 hover:text-[#C8202F]"
-            >
-              View Documents &amp; Fee Rules →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {ADMISSION_STEPS.map((s) => (
-              <div
-                key={s.step}
-                className="h-full rounded-[12px] bg-[#F7F4EE] p-6 border border-[#E4E0D6]"
-              >
-                <span className="font-display text-2xl font-semibold text-[#C8202F]">{s.step}</span>
-                <h3 className="mt-2.5 font-display text-fluid-h3 text-[#14211B]">{s.title}</h3>
-                <p className="mt-2 text-sm text-[#5B6B63] leading-relaxed">{s.text}</p>
+        <div className="container-site space-y-12">
+          <div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="eyebrow text-[#C8202F] block">Admissions 2027–28</span>
+                <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">
+                  Admission in Five Simple Steps
+                </h2>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* D. REQUEST FEE STRUCTURE SECTION */}
-      <section className="section-pad bg-[#F7F4EE] border-y border-[#E4E0D6]">
-        <div className="container-site">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="eyebrow text-[#C9A24B] block">Fee Information</span>
-              <h2 className="font-display text-fluid-h2 text-[#14211B]">
-                Request Fee Structure
-              </h2>
-              <p className="text-[#5B6B63] max-w-[58ch]">
-                Fee schedules vary by campus and grade. Submit your details to receive the official campus fee structure, or review our 12 transparent fee rules on the Admissions page.
-              </p>
               <Link
                 to="/admission"
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0F3D2E] hover:text-[#C8202F]"
+                className="text-[13.5px] font-semibold text-[#0F3D2E] underline underline-offset-8 decoration-[#C9A24B] decoration-2 hover:text-[#C8202F]"
               >
-                Read Fee Rules &amp; Prospectus Details <ArrowRight className="h-4 w-4" />
+                View Documents &amp; Fee Rules →
               </Link>
             </div>
 
-            <div className="lg:col-span-6 rounded-[12px] bg-[#FFFFFF] p-7 border border-[#E4E0D6]">
-              {feeSent ? (
-                <div className="text-center py-4 space-y-2">
-                  <CheckCircle2 className="mx-auto h-9 w-9 text-[#0F3D2E]" />
-                  <h3 className="font-display text-fluid-h3 text-[#14211B]">Request Received</h3>
-                  <p className="text-sm text-[#5B6B63]">
-                    Thank you, {feeForm.name}. The {feeForm.campus} office will share the fee structure for {feeForm.studentClass} on {feeForm.phone}.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFeeSent(false);
-                      setFeeForm({ name: '', phone: '', campus: '', studentClass: '' });
-                    }}
-                    className="text-xs font-semibold text-[#C8202F] hover:underline cursor-pointer"
-                  >
-                    Submit Another Request
-                  </button>
-                </div>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setFeeSent(true);
-                  }}
-                  className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {ADMISSION_STEPS.map((s) => (
+                <div
+                  key={s.step}
+                  className="h-full rounded-[12px] bg-[#F7F4EE] p-5 border border-[#E4E0D6]"
                 >
-                  <input
-                    type="text"
-                    required
-                    value={feeForm.name}
-                    onChange={(e) => setFeeForm({ ...feeForm, name: e.target.value })}
-                    placeholder="Parent Name *"
-                    className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
-                  />
-                  <input
-                    type="tel"
-                    required
-                    pattern="[0-9+\-\s]{10,15}"
-                    value={feeForm.phone}
-                    onChange={(e) => setFeeForm({ ...feeForm, phone: e.target.value })}
-                    placeholder="Mobile Number *"
-                    className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
-                  />
-                  <select
-                    required
-                    value={feeForm.campus}
-                    onChange={(e) => setFeeForm({ ...feeForm, campus: e.target.value })}
-                    className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3 py-2.5 text-sm text-[#14211B]"
-                  >
-                    <option value="">Select Campus *</option>
-                    {BRANCHES.map((b) => (
-                      <option key={b.slug} value={b.shortName}>
-                        {b.shortName}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    required
-                    value={feeForm.studentClass}
-                    onChange={(e) => setFeeForm({ ...feeForm, studentClass: e.target.value })}
-                    className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
-                  >
-                    <option value="">Select Class *</option>
-                    {['Nursery – Sr. KG', 'Grades I – V', 'Grades VI – VIII', 'Grades IX – XI'].map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                  <div className="sm:col-span-2">
-                    <button
-                      type="submit"
-                      className="w-full rounded-full bg-[#C8202F] py-3 text-[14px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
-                    >
-                      Request Fee Structure
-                    </button>
-                  </div>
-                </form>
-              )}
+                  <span className="font-display text-xl text-[#C8202F]">{s.step}</span>
+                  <h3 className="mt-2 text-fluid-h3 text-[#14211B]">{s.title}</h3>
+                  <p className="mt-1.5 text-[14px] text-[#5B6B63] leading-relaxed">{s.text}</p>
+                </div>
+              ))}
             </div>
+          </div>
+
+          {/* Request Fee Structure Banner */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-[12px] bg-[#F7F4EE] p-7 border border-[#E4E0D6]">
+            <div className="space-y-1">
+              <span className="eyebrow text-[#C9A24B] block">Fee Information</span>
+              <h3 className="text-fluid-h3 text-[#14211B]">
+                Need the Prospectus &amp; Fee Structure?
+              </h3>
+              <p className="text-[14.5px] text-[#5B6B63]">
+                Download the campus fee structure or review our 12 transparent fee guidelines.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenBrochure}
+              className="shrink-0 rounded-full bg-[#C8202F] px-6 py-3 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
+            >
+              Request Fee Structure
+            </button>
           </div>
         </div>
       </section>
 
-      {/* 10. TESTIMONIALS (3 cards on desktop + Read more toggle) */}
-      <section className="section-pad bg-[#FFFFFF]">
+      {/* 10. TESTIMONIALS */}
+      <section className="section-pad bg-[#F7F4EE] border-y border-[#E4E0D6]">
         <div className="container-site">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <span className="eyebrow text-[#C9A24B] block">Community Voices</span>
-              <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
-                Words of Appreciation
-              </h2>
+              <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">Words of Appreciation</h2>
             </div>
             <Link
               to="/testimonials"
-              className="text-[14px] font-semibold text-[#0F3D2E] underline underline-offset-8 decoration-[#C9A24B] decoration-2 hover:text-[#C8202F]"
+              className="text-[13.5px] font-semibold text-[#0F3D2E] underline underline-offset-8 decoration-[#C9A24B] decoration-2 hover:text-[#C8202F]"
             >
               Watch Video Stories →
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {testimonialCards.map((t, idx) => {
               const isExpanded = expandedTestimonial === idx;
               return (
                 <div
                   key={t.name}
-                  className="flex flex-col justify-between rounded-[12px] bg-[#F7F4EE] p-6 border border-[#E4E0D6]"
+                  className="flex flex-col justify-between rounded-[12px] bg-[#FFFFFF] p-6 border border-[#E4E0D6]"
                 >
                   <div>
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0F3D2E] text-xs font-bold text-white">
+                    <div className="flex items-center gap-3 mb-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F3D2E] text-xs font-semibold text-white">
                         {t.initials}
                       </div>
                       <div>
-                        <p className="font-semibold text-[15px] text-[#14211B]">{t.name}</p>
-                        <p className="text-xs text-[#5B6B63]">{t.meta}</p>
+                        <p className="font-semibold text-[14.5px] text-[#14211B]">{t.name}</p>
+                        <p className="text-[12.5px] text-[#5B6B63]">{t.meta}</p>
                       </div>
                     </div>
                     <p
-                      className={`text-[15px] text-[#5B6B63] leading-[1.6] ${
+                      className={`text-[14.5px] text-[#5B6B63] leading-[1.6] ${
                         isExpanded ? '' : 'line-clamp-3'
                       }`}
                     >
@@ -1191,7 +1003,7 @@ export default function HomePage({ onOpenEnquiry }) {
                   <button
                     type="button"
                     onClick={() => setExpandedTestimonial(isExpanded ? null : idx)}
-                    className="mt-4 self-start text-xs font-semibold text-[#C8202F] hover:underline cursor-pointer"
+                    className="mt-3 self-start text-xs font-semibold text-[#C8202F] hover:underline cursor-pointer"
                   >
                     {isExpanded ? 'Show less' : 'Read more'}
                   </button>
@@ -1202,16 +1014,14 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* E. PHOTO GALLERY (Masonry + Filter Chips + Lightbox) & F. VIRTUAL CAMPUS WALK */}
-      <section className="section-pad bg-[#F7F4EE] border-y border-[#E4E0D6]">
-        <div className="container-site space-y-16">
+      {/* E. UNIFORM 3:2 GALLERY & F. VIRTUAL CAMPUS WALK */}
+      <section className="section-pad bg-[#FFFFFF]">
+        <div className="container-site space-y-12">
           <div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
               <div>
                 <span className="eyebrow text-[#C8202F] block">Life at Tree House</span>
-                <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
-                  Campus Photo Gallery
-                </h2>
+                <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">Campus Photo Gallery</h2>
               </div>
               <div className="flex flex-wrap gap-2">
                 {GALLERY_FILTERS.map((f) => (
@@ -1222,7 +1032,7 @@ export default function HomePage({ onOpenEnquiry }) {
                     className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                       galleryFilter === f
                         ? 'bg-[#0F3D2E] text-white'
-                        : 'bg-white text-[#14211B] border border-[#E4E0D6] hover:border-[#0F3D2E]'
+                        : 'bg-[#F7F4EE] text-[#14211B] border border-[#E4E0D6] hover:border-[#0F3D2E]'
                     }`}
                   >
                     {f}
@@ -1231,22 +1041,22 @@ export default function HomePage({ onOpenEnquiry }) {
               </div>
             </div>
 
-            <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
               {filteredGallery.map((g, i) => (
                 <button
                   key={g.title + i}
                   type="button"
-                  onClick={() => setGalleryLightbox(g.image)}
-                  className="group relative w-full break-inside-avoid overflow-hidden rounded-[12px] bg-[#E4E0D6] cursor-pointer block"
+                  onClick={() => setGalleryIdx(i)}
+                  className="group relative aspect-[3/2] overflow-hidden rounded-[12px] bg-[#E4E0D6] cursor-pointer"
                 >
                   <img
                     src={g.image}
                     alt={g.title}
                     loading="lazy"
-                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-[#0F3D2E]/45 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ZoomIn className="h-6 w-6 text-white" />
+                    <ZoomIn className="h-5 w-5 text-white" />
                   </div>
                 </button>
               ))}
@@ -1254,14 +1064,12 @@ export default function HomePage({ onOpenEnquiry }) {
           </div>
 
           {/* F. Virtual Campus Walk */}
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center rounded-[12px] bg-[#FFFFFF] p-7 sm:p-10 border border-[#E4E0D6]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center rounded-[12px] bg-[#F7F4EE] p-6 sm:p-8 border border-[#E4E0D6]">
             <div className="lg:col-span-5 space-y-3">
               <span className="eyebrow text-[#C9A24B] block">Virtual Campus Walk</span>
-              <h3 className="font-display text-fluid-h2 text-[#14211B]">
-                Discover the TreeHouse Experience
-              </h3>
-              <p className="text-[15px] text-[#5B6B63]">
-                Take a guided video look inside our classrooms, science labs, sports grounds, and student celebrations.
+              <h2 className="text-fluid-h2 text-[#14211B]">Discover the TreeHouse Experience</h2>
+              <p className="text-[14.5px] text-[#5B6B63]">
+                Take a guided video tour through our classrooms, science labs, and student celebrations.
               </p>
             </div>
             <div className="lg:col-span-7">
@@ -1275,7 +1083,7 @@ export default function HomePage({ onOpenEnquiry }) {
                   src="/assets/campuses/karvenagar-icse.jpg"
                   alt="Virtual Campus Walk"
                   loading="lazy"
-                  className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#C8202F] text-white shadow-xl ring-4 ring-white/30 group-hover:scale-110 transition-transform">
@@ -1288,32 +1096,30 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* 11. NEWS CARDS (16:10 thumbnail, category tag, date, Read more) */}
-      <section className="section-pad bg-[#FFFFFF]">
+      {/* 11. NEWS CARDS (Thumbnail + Tag + Title + Date, NO excerpt paragraph) */}
+      <section className="section-pad bg-[#F7F4EE] border-t border-[#E4E0D6]">
         <div className="container-site">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <span className="eyebrow text-[#C8202F] block">In the Press</span>
-              <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
-                Recent News &amp; Media
-              </h2>
+              <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">Recent News &amp; Media</h2>
             </div>
             <Link
               to="/news-articles"
-              className="text-[14px] font-semibold text-[#0F3D2E] underline underline-offset-8 decoration-[#C9A24B] decoration-2 hover:text-[#C8202F]"
+              className="text-[13.5px] font-semibold text-[#0F3D2E] underline underline-offset-8 decoration-[#C9A24B] decoration-2 hover:text-[#C8202F]"
             >
               View All Articles →
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {NEWS_DATA.mediaMentions.slice(0, 3).map((news) => (
               <a
                 key={news.title}
                 href={news.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col overflow-hidden rounded-[12px] bg-[#F7F4EE] border border-[#E4E0D6] hover:shadow-md transition-shadow"
+                className="group flex flex-col overflow-hidden rounded-[12px] bg-[#FFFFFF] border border-[#E4E0D6] hover:shadow-md transition-shadow"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-[#E4E0D6]">
                   <img
@@ -1323,20 +1129,14 @@ export default function HomePage({ onOpenEnquiry }) {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center justify-between text-xs text-[#5B6B63] mb-2">
-                      <span className="font-semibold text-[#C8202F]">{news.category}</span>
-                      <span>{news.date}</span>
-                    </div>
-                    <h3 className="font-display text-fluid-h3 text-[#14211B] group-hover:text-[#C8202F] transition-colors">
-                      {news.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-[#5B6B63] line-clamp-2">{news.summary}</p>
+                <div className="p-5">
+                  <div className="flex items-center justify-between text-[12.5px] text-[#5B6B63] mb-2">
+                    <span className="font-semibold text-[#C8202F]">{news.category}</span>
+                    <span>{news.date}</span>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-[#0F3D2E] group-hover:text-[#C8202F]">
-                    Read more <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
+                  <h3 className="text-fluid-h3 text-[#14211B] line-clamp-2 group-hover:text-[#C8202F] transition-colors">
+                    {news.title}
+                  </h3>
                 </div>
               </a>
             ))}
@@ -1344,29 +1144,27 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* G. FAQ ACCORDION (8 Questions + FAQPage JSON-LD) */}
-      <section className="section-pad bg-[#F7F4EE] border-t border-[#E4E0D6]">
+      {/* G. FAQ ACCORDION */}
+      <section className="section-pad bg-[#FFFFFF]">
         <div className="container-site max-w-4xl mx-auto">
-          <div className="text-center mb-10">
+          <div className="text-center mb-8">
             <span className="eyebrow text-[#C9A24B] block">Common Questions</span>
-            <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
-              Frequently Asked Questions
-            </h2>
+            <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">Frequently Asked Questions</h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div
                   key={item.q}
-                  className="rounded-[12px] bg-[#FFFFFF] border border-[#E4E0D6] overflow-hidden"
+                  className="rounded-[12px] bg-[#F7F4EE] border border-[#E4E0D6] overflow-hidden"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-semibold text-[15px] sm:text-base text-[#14211B] cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left font-semibold text-[15px] text-[#14211B] cursor-pointer"
                   >
                     <span>{item.q}</span>
                     <ChevronDown
@@ -1376,7 +1174,7 @@ export default function HomePage({ onOpenEnquiry }) {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 text-[15px] text-[#5B6B63] leading-relaxed border-t border-[#E4E0D6]/60 pt-3">
+                    <div className="px-5 pb-4 text-[14.5px] text-[#5B6B63] leading-relaxed border-t border-[#E4E0D6]/60 pt-2.5">
                       {item.a}
                     </div>
                   )}
@@ -1387,42 +1185,42 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* 12. CLOSING CTA (Full-width dark green with 20% campus photo, 2 buttons & visible phone) */}
-      <section className="relative overflow-hidden bg-[#0F3D2E] text-white py-16 lg:py-20">
+      {/* 12. CLOSING CTA (Full-width dark green with 15% soft photo, NO overlapping quote) */}
+      <section className="relative overflow-hidden bg-[#0F3D2E] text-white py-14 lg:py-16">
         <img
           src={SITE_ASSETS.vasaiHero}
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-20"
+          className="absolute inset-0 h-full w-full object-cover opacity-15"
         />
         <div className="relative container-site text-center max-w-3xl mx-auto space-y-4">
           <span className="eyebrow text-[#C9A24B] block">Admissions Open 2027–28</span>
-          <h2 className="font-display text-fluid-h2 text-white">
+          <h2 className="text-fluid-h2 text-white">
             Begin Your Child’s Journey at Tree House High School
           </h2>
-          <p className="text-base text-white/85 mx-auto max-w-[54ch]">
+          <p className="text-[15px] text-white/85 mx-auto max-w-[52ch]">
             Transparent, interaction-based admissions from Nursery to Grade XI across Mumbai, Pune, and Vadodara.
           </p>
-          <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={onOpenEnquiry}
-              className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-7 py-3.5 text-[14px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-6 py-3 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
             >
-              Submit Admission Enquiry <ArrowRight className="h-4 w-4" />
+              Submit Enquiry <ArrowRight className="h-4 w-4" />
             </button>
             <a
               href={`https://wa.me/${SITE_ASSETS.whatsappNumber}?text=Hello%20Tree%20House%20High%20School%2C%20I%20would%20like%20to%20enquire%20about%20admissions.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-[14px] font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-[13.5px] font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              <MessageCircle className="h-4 w-4" />
+              <FaWhatsapp className="h-4 w-4" />
               WhatsApp
             </a>
           </div>
-          <p className="pt-2 text-sm text-white/85">
+          <p className="pt-1 text-[13px] text-white/85">
             Admissions Helpline:{' '}
             <a href="tel:+918291116885" className="font-semibold text-[#C9A24B] hover:underline">
               +91 82911 16885
@@ -1430,56 +1228,6 @@ export default function HomePage({ onOpenEnquiry }) {
           </p>
         </div>
       </section>
-
-      {/* Campus Selector Modal */}
-      <AnimatePresence>
-        {campusSelectorOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setCampusSelectorOpen(false)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0F3D2E]/80 p-4 backdrop-blur-sm"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-[12px] bg-white p-6 shadow-2xl border border-[#E4E0D6]"
-            >
-              <div className="flex items-center justify-between border-b border-[#E4E0D6] pb-3 mb-4">
-                <h3 className="font-display text-fluid-h3 text-[#14211B]">
-                  Choose Your Nearest Campus
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setCampusSelectorOpen(false)}
-                  aria-label="Close selector"
-                  className="p-1 text-[#5B6B63] hover:text-[#14211B] cursor-pointer"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <div className="space-y-2 max-h-80 overflow-y-auto">
-                {BRANCHES.map((b) => (
-                  <Link
-                    key={b.slug}
-                    to={`/branches/${b.slug}`}
-                    onClick={() => setCampusSelectorOpen(false)}
-                    className="flex items-center justify-between rounded-[8px] p-3 hover:bg-[#F7F4EE] border border-transparent hover:border-[#E4E0D6]"
-                  >
-                    <div>
-                      <p className="font-semibold text-sm text-[#14211B]">{b.name}</p>
-                      <p className="text-xs text-[#5B6B63]">
-                        {b.board} • {b.region}
-                      </p>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-[#C8202F]" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Video Lightbox Modal */}
       <AnimatePresence>
@@ -1489,7 +1237,7 @@ export default function HomePage({ onOpenEnquiry }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setVideoModalUrl(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0F3D2E]/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0F3D2E]/90 p-4 backdrop-blur-sm"
           >
             <button
               type="button"
@@ -1515,30 +1263,75 @@ export default function HomePage({ onOpenEnquiry }) {
         )}
       </AnimatePresence>
 
-      {/* Gallery Lightbox Modal */}
+      {/* Gallery Lightbox Modal (with Arrows, Keyboard, Swipe, Captions & Counter) */}
       <AnimatePresence>
-        {galleryLightbox && (
+        {galleryIdx !== null && filteredGallery[galleryIdx] && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setGalleryLightbox(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0F3D2E]/90 p-4 backdrop-blur-sm"
+            onClick={() => setGalleryIdx(null)}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0F3D2E]/92 p-4 backdrop-blur-sm"
           >
             <button
               type="button"
-              onClick={() => setGalleryLightbox(null)}
+              onClick={() => setGalleryIdx(null)}
               aria-label="Close lightbox"
               className="absolute top-5 right-5 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25 cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
-            <img
-              src={galleryLightbox}
-              alt="Gallery preview"
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setGalleryIdx((galleryIdx - 1 + filteredGallery.length) % filteredGallery.length);
+              }}
+              aria-label="Previous photo"
+              className="absolute left-4 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25 cursor-pointer"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            <motion.div
+              key={galleryIdx}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -50) {
+                  setGalleryIdx((galleryIdx + 1) % filteredGallery.length);
+                } else if (info.offset.x > 50) {
+                  setGalleryIdx((galleryIdx - 1 + filteredGallery.length) % filteredGallery.length);
+                }
+              }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[85vh] max-w-full rounded-[12px] object-contain shadow-2xl"
-            />
+              className="max-w-4xl text-center space-y-3"
+            >
+              <img
+                src={filteredGallery[galleryIdx].image}
+                alt={filteredGallery[galleryIdx].title}
+                className="max-h-[78vh] max-w-full rounded-[12px] object-contain shadow-2xl mx-auto"
+              />
+              <div className="flex items-center justify-between text-xs text-white/85 px-2">
+                <span>{filteredGallery[galleryIdx].title}</span>
+                <span>
+                  {galleryIdx + 1} / {filteredGallery.length}
+                </span>
+              </div>
+            </motion.div>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setGalleryIdx((galleryIdx + 1) % filteredGallery.length);
+              }}
+              aria-label="Next photo"
+              className="absolute right-4 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25 cursor-pointer"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

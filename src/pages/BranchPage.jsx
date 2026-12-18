@@ -21,21 +21,23 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import EnquiryForm from '../components/EnquiryForm';
+import Modal from '../components/Modal';
+import SocialLinks from '../components/SocialLinks';
 import { BRANCHES, COMMON_CLUBS } from '../data/branchesData';
 import { useDocumentMeta } from '../utils/useDocumentMeta';
 
 const FACILITY_ITEMS = [
-  { icon: Building2, title: 'Spacious Classrooms', desc: 'Well-ventilated, sunlit classrooms designed for collaborative learning.' },
-  { icon: MonitorPlay, title: 'Audio-Visual & Smart Rooms', desc: 'Interactive digital teaching aids for conceptual clarity.' },
-  { icon: ShieldCheck, title: '24×7 CCTV & Fire Safety', desc: 'Monitored entry points, fire safety compliance, and trained staff.' },
-  { icon: Trophy, title: 'Sports & Open Grounds', desc: 'Dedicated outdoor play areas for athletics, skating, and team sports.' },
+  { icon: Building2, title: 'Spacious Classrooms', desc: 'Sunlit rooms built for active learning.' },
+  { icon: MonitorPlay, title: 'Audio-Visual Rooms', desc: 'Interactive digital teaching aids.' },
+  { icon: ShieldCheck, title: '24×7 CCTV & Safety', desc: 'Monitored entry and fire safety.' },
+  { icon: Trophy, title: 'Sports Grounds', desc: 'Outdoor courts and open play fields.' },
 ];
 
-export default function BranchPage() {
+export default function BranchPage({ onOpenVisit, onToast }) {
   const { slug, section = 'about' } = useParams();
   const navigate = useNavigate();
   const [lightbox, setLightbox] = useState(null);
-  const [showFullPrincipal, setShowFullPrincipal] = useState(false);
+  const [principalModalOpen, setPrincipalModalOpen] = useState(false);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -86,8 +88,8 @@ export default function BranchPage() {
 
   return (
     <div>
-      {/* 1. BRANCH HERO (Campus photo clearly visible, overlay max 45%) */}
-      <section className="relative overflow-hidden bg-[#0F3D2E] text-white py-16 md:py-24">
+      {/* 1. BRANCH HERO */}
+      <section className="relative overflow-hidden bg-[#0F3D2E] text-white py-14 md:py-20">
         <img
           src={branch.cardImage}
           alt={branch.name}
@@ -95,11 +97,11 @@ export default function BranchPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0F3D2E]/85 via-[#0F3D2E]/45 to-[#0F3D2E]/25"
+          className="absolute inset-0 bg-gradient-to-r from-[#0F3D2E]/80 via-[#0F3D2E]/45 to-[#0F3D2E]/20"
         />
 
         <div className="relative container-site">
-          <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-white/80">
+          <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-white/80">
             <Link to="/" className="hover:text-white">Home</Link>
             <ChevronRight className="h-3.5 w-3.5 text-white/50" />
             <span>Branches</span>
@@ -107,29 +109,27 @@ export default function BranchPage() {
             <span className="text-[#C9A24B] font-semibold">{branch.shortName}</span>
           </nav>
 
-          <span className="inline-block rounded-full bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0F3D2E]">
+          <span className="inline-block rounded-full bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0F3D2E]">
             {branch.board}
           </span>
 
-          <h1 className="mt-4 font-display text-fluid-hero text-white max-w-3xl">
-            {branch.name}
-          </h1>
-          <p className="mt-3 max-w-[56ch] text-base sm:text-lg text-white/90">
+          <h1 className="mt-3 text-fluid-hero text-white max-w-3xl">{branch.name}</h1>
+          <p className="mt-2.5 max-w-[54ch] text-[15px] sm:text-base text-white/90">
             {branch.description}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               to="/admission"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#A81A27] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-6 py-3 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors"
             >
               <GraduationCap className="h-4 w-4" />
               Apply for Admission
             </Link>
             <button
               type="button"
-              onClick={() => handleTabChange('contact')}
-              className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#0F3D2E]/50 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm hover:bg-white hover:text-[#0F3D2E] transition-colors cursor-pointer"
+              onClick={() => onOpenVisit && onOpenVisit(branch.shortName)}
+              className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#0F3D2E]/50 px-6 py-3 text-[13.5px] font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#0F3D2E] transition-colors cursor-pointer"
             >
               Book a Visit <ArrowRight className="h-4 w-4" />
             </button>
@@ -158,7 +158,7 @@ export default function BranchPage() {
       </section>
 
       {/* 3. STICKY UNDERLINE TAB BAR */}
-      <div className="sticky top-[68px] z-30 bg-[#FFFFFF] border-b border-[#E4E0D6]">
+      <div className="sticky top-[66px] z-30 bg-[#FFFFFF] border-b border-[#E4E0D6]">
         <div className="container-site">
           <div className="flex items-center gap-6 overflow-x-auto no-scrollbar">
             {tabs.map((tab) => {
@@ -168,7 +168,7 @@ export default function BranchPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabChange(tab.id)}
-                  className={`shrink-0 py-4 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+                  className={`shrink-0 py-3.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
                     isActive
                       ? 'border-[#C8202F] text-[#C8202F]'
                       : 'border-transparent text-[#5B6B63] hover:text-[#14211B]'
@@ -183,7 +183,7 @@ export default function BranchPage() {
                 href={branch.disclosures[0].url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-auto shrink-0 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F3D2E] hover:text-[#C8202F] py-3"
+                className="ml-auto shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0F3D2E] hover:text-[#C8202F] py-3"
               >
                 <FileText className="h-3.5 w-3.5" />
                 Mandatory Disclosure
@@ -204,19 +204,15 @@ export default function BranchPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                className="space-y-16"
+                className="space-y-12"
               >
-                <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
-                  <div className="lg:col-span-6 space-y-5">
+                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
+                  <div className="lg:col-span-6 space-y-4">
                     <span className="eyebrow text-[#C9A24B] block">{branch.affiliationNo}</span>
-                    <h2 className="font-display text-fluid-h2 text-[#14211B]">
-                      About {branch.shortName}
-                    </h2>
-                    {branch.aboutParagraphs.map((p, i) => (
-                      <p key={i} className="text-[#5B6B63] max-w-[62ch]">
-                        {p}
-                      </p>
-                    ))}
+                    <h2 className="text-fluid-h2 text-[#14211B]">About {branch.shortName}</h2>
+                    <p className="text-[15px] text-[#5B6B63] max-w-[54ch]">
+                      {branch.aboutParagraphs[0]}
+                    </p>
                   </div>
                   <div className="lg:col-span-6">
                     <div className="overflow-hidden rounded-[12px] aspect-[4/3] bg-[#F7F4EE]">
@@ -229,24 +225,22 @@ export default function BranchPage() {
                   </div>
                 </div>
 
-                {/* Principal's Message Excerpt Card (Clean, no overlapping icon/quote) */}
-                <div className="rounded-[12px] bg-[#F7F4EE] p-8 sm:p-10 border border-[#E4E0D6]">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#0F3D2E] text-white">
-                      <UserCheck className="h-7 w-7" />
+                {/* Principal's Message Excerpt Card opening Modal */}
+                <div className="rounded-[12px] bg-[#F7F4EE] p-7 border border-[#E4E0D6]">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0F3D2E] text-white">
+                      <UserCheck className="h-6 w-6" />
                     </div>
-                    <div className="flex-1 space-y-2">
+                    <div className="flex-1 space-y-1.5">
                       <span className="eyebrow text-[#C8202F] block">Principal’s Desk</span>
-                      <h3 className="font-display text-2xl text-[#14211B]">
-                        Principal, {branch.name}
-                      </h3>
-                      <p className="text-sm text-[#5B6B63] max-w-[62ch] line-clamp-3">
+                      <h3 className="text-fluid-h3 text-[#14211B]">Principal, {branch.shortName}</h3>
+                      <p className="text-[14.5px] text-[#5B6B63] max-w-[60ch] line-clamp-2">
                         {branch.principalMessage[0]}
                       </p>
                       <button
                         type="button"
-                        onClick={() => handleTabChange('principal')}
-                        className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-wider text-[#C8202F] hover:text-[#0F3D2E] cursor-pointer"
+                        onClick={() => setPrincipalModalOpen(true)}
+                        className="inline-flex items-center gap-1 pt-1 text-[13.5px] font-semibold text-[#C8202F] hover:text-[#0F3D2E] cursor-pointer"
                       >
                         Read full message <ArrowRight className="h-3.5 w-3.5" />
                       </button>
@@ -256,7 +250,7 @@ export default function BranchPage() {
 
                 {branch.disclosures.length > 0 && (
                   <div>
-                    <h3 className="font-display text-2xl text-[#14211B] mb-5">
+                    <h3 className="text-fluid-h3 text-[#14211B] mb-4">
                       Mandatory Public Disclosure Documents
                     </h3>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -266,7 +260,7 @@ export default function BranchPage() {
                           href={doc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between gap-3 rounded-[12px] bg-[#F7F4EE] px-4 py-3.5 text-sm font-semibold text-[#14211B] border border-[#E4E0D6] hover:border-[#0F3D2E] transition-colors"
+                          className="flex items-center justify-between gap-3 rounded-[12px] bg-[#F7F4EE] px-4 py-3 text-sm font-semibold text-[#14211B] border border-[#E4E0D6] hover:border-[#0F3D2E] transition-colors"
                         >
                           <span className="truncate">{doc.label}</span>
                           <ExternalLink className="h-4 w-4 shrink-0 text-[#C8202F]" />
@@ -287,36 +281,22 @@ export default function BranchPage() {
                 exit={{ opacity: 0, y: -8 }}
                 className="max-w-3xl"
               >
-                <div className="rounded-[12px] bg-[#F7F4EE] p-8 sm:p-12 border border-[#E4E0D6] space-y-6">
+                <div className="rounded-[12px] bg-[#F7F4EE] p-7 sm:p-10 border border-[#E4E0D6] space-y-5">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0F3D2E] text-white">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0F3D2E] text-white">
                       <UserCheck className="h-6 w-6" />
                     </div>
                     <div>
                       <span className="eyebrow text-[#C8202F] block">Message from the Principal</span>
-                      <h2 className="font-display text-2xl sm:text-3xl text-[#14211B]">
-                        {branch.name}
-                      </h2>
+                      <h2 className="text-fluid-h2 text-[#14211B]">{branch.name}</h2>
                     </div>
                   </div>
 
-                  <div className="space-y-4 text-[#14211B] max-w-[62ch]">
-                    {(showFullPrincipal ? branch.principalMessage : branch.principalMessage.slice(0, 2)).map(
-                      (para, i) => (
-                        <p key={i}>{para}</p>
-                      )
-                    )}
+                  <div className="space-y-4 text-[15px] text-[#14211B] max-w-[60ch]">
+                    {branch.principalMessage.map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
                   </div>
-
-                  {branch.principalMessage.length > 2 && (
-                    <button
-                      type="button"
-                      onClick={() => setShowFullPrincipal(!showFullPrincipal)}
-                      className="text-xs font-bold uppercase tracking-wider text-[#C8202F] hover:underline cursor-pointer"
-                    >
-                      {showFullPrincipal ? 'Show Less' : 'Read Full Message'}
-                    </button>
-                  )}
                 </div>
               </motion.div>
             )}
@@ -328,25 +308,22 @@ export default function BranchPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                className="space-y-10"
+                className="space-y-8"
               >
                 <div>
                   <span className="eyebrow text-[#C9A24B] block">Co-Curricular Life</span>
-                  <h2 className="mt-2 font-display text-fluid-h2 text-[#14211B]">
+                  <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">
                     20+ Biweekly Activity Clubs
                   </h2>
-                  <p className="mt-3 text-[#5B6B63] max-w-[62ch]">
-                    Students participate in biweekly Activity Clubs, House competitions, Open House sessions, Annual Functions, and national competitions including ASSET and Science Olympiad Foundation.
-                  </p>
                 </div>
 
                 <div>
-                  <h3 className="font-display text-xl text-[#14211B] mb-4">Active Clubs</h3>
+                  <h3 className="text-fluid-h3 text-[#14211B] mb-3">Active Clubs</h3>
                   <div className="flex flex-wrap gap-2">
                     {COMMON_CLUBS.active.map((club) => (
                       <span
                         key={club}
-                        className="rounded-full bg-[#F7F4EE] px-4 py-2 text-xs font-semibold text-[#14211B] border border-[#E4E0D6]"
+                        className="rounded-full bg-[#F7F4EE] px-4 py-1.5 text-xs font-semibold text-[#14211B] border border-[#E4E0D6]"
                       >
                         {club}
                       </span>
@@ -355,12 +332,12 @@ export default function BranchPage() {
                 </div>
 
                 <div>
-                  <h3 className="font-display text-xl text-[#14211B] mb-4">Upcoming Clubs</h3>
+                  <h3 className="text-fluid-h3 text-[#14211B] mb-3">Upcoming Clubs</h3>
                   <div className="flex flex-wrap gap-2">
                     {COMMON_CLUBS.upcoming.map((club) => (
                       <span
                         key={club}
-                        className="rounded-full bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#5B6B63] border border-[#E4E0D6]"
+                        className="rounded-full bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#5B6B63] border border-[#E4E0D6]"
                       >
                         {club}
                       </span>
@@ -377,14 +354,14 @@ export default function BranchPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                className="space-y-12"
+                className="space-y-10"
               >
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {FACILITY_ITEMS.map((fac) => (
-                    <div key={fac.title} className="rounded-[12px] bg-[#F7F4EE] p-6 border border-[#E4E0D6]">
-                      <fac.icon className="h-6 w-6 text-[#0F3D2E] mb-3" />
-                      <h3 className="font-display text-xl text-[#14211B]">{fac.title}</h3>
-                      <p className="mt-1.5 text-sm text-[#5B6B63]">{fac.desc}</p>
+                    <div key={fac.title} className="rounded-[12px] bg-[#F7F4EE] p-5 border border-[#E4E0D6]">
+                      <fac.icon className="h-5 w-5 text-[#0F3D2E] mb-3" strokeWidth={1.75} />
+                      <h3 className="text-fluid-h3 text-[#14211B]">{fac.title}</h3>
+                      <p className="mt-1 text-sm text-[#5B6B63]">{fac.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -395,7 +372,7 @@ export default function BranchPage() {
                       key={i}
                       type="button"
                       onClick={() => setLightbox(img)}
-                      className="group relative aspect-[16/10] overflow-hidden rounded-[12px] bg-[#F7F4EE] cursor-pointer"
+                      className="group relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[#F7F4EE] cursor-pointer"
                     >
                       <img
                         src={img}
@@ -404,7 +381,7 @@ export default function BranchPage() {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 flex items-center justify-center bg-[#0F3D2E]/40 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ZoomIn className="h-7 w-7 text-white" />
+                        <ZoomIn className="h-6 w-6 text-white" />
                       </div>
                     </button>
                   ))}
@@ -419,7 +396,7 @@ export default function BranchPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                className="space-y-8"
+                className="space-y-6"
               >
                 <div className="flex flex-wrap gap-2">
                   {branch.galleryEvents.map((ev) => (
@@ -433,22 +410,22 @@ export default function BranchPage() {
                   ))}
                 </div>
 
-                <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {branch.galleryImages.map((img, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => setLightbox(img)}
-                      className="group relative w-full break-inside-avoid overflow-hidden rounded-[12px] bg-[#F7F4EE] cursor-pointer block"
+                      className="group relative aspect-[3/2] overflow-hidden rounded-[12px] bg-[#F7F4EE] cursor-pointer block"
                     >
                       <img
                         src={img}
                         alt={`${branch.shortName} gallery ${i + 1}`}
                         loading="lazy"
-                        className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 flex items-center justify-center bg-[#0F3D2E]/40 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ZoomIn className="h-7 w-7 text-white" />
+                        <ZoomIn className="h-6 w-6 text-white" />
                       </div>
                     </button>
                   ))}
@@ -470,7 +447,7 @@ export default function BranchPage() {
                     <div className="aspect-video overflow-hidden rounded-[12px] bg-[#0F3D2E]">
                       <iframe src={v.embedUrl} title={v.title} className="h-full w-full" allowFullScreen />
                     </div>
-                    <p className="font-display text-xl text-[#14211B] flex items-center gap-2">
+                    <p className="text-fluid-h3 text-[#14211B] flex items-center gap-2">
                       <Video className="h-4 w-4 text-[#C8202F]" />
                       {v.title}
                     </p>
@@ -486,17 +463,29 @@ export default function BranchPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start"
+                className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start"
               >
                 <div className="lg:col-span-7">
-                  <EnquiryForm title={`Enquire with ${branch.shortName}`} />
+                  <EnquiryForm
+                    defaultBranch={branch.shortName}
+                    title={`Enquire with ${branch.shortName}`}
+                    onSuccess={(campus) => {
+                      if (onToast) {
+                        onToast({
+                          type: 'success',
+                          title: 'Enquiry Submitted',
+                          message: `Routed to ${campus.shortName}. We will call within 1 working day.`,
+                        });
+                      }
+                    }}
+                  />
                 </div>
 
-                <div className="lg:col-span-5 space-y-6">
-                  <div className="rounded-[12px] bg-[#0F3D2E] p-7 text-white space-y-4">
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="rounded-[12px] bg-[#0F3D2E] p-6 text-white space-y-4">
                     <span className="eyebrow text-[#C9A24B] block">Campus Office</span>
-                    <h3 className="font-display text-2xl text-white">{branch.name}</h3>
-                    <div className="space-y-3 text-sm text-white/85">
+                    <h3 className="text-fluid-h3 text-white">{branch.name}</h3>
+                    <div className="space-y-2.5 text-sm text-white/85">
                       <p className="flex items-start gap-2.5">
                         <MapPin className="h-4 w-4 text-[#C9A24B] shrink-0 mt-1" />
                         <span>{branch.address}</span>
@@ -512,19 +501,11 @@ export default function BranchPage() {
                         <span>{branch.phones.join(' / ')}</span>
                       </p>
                     </div>
-                    <div className="pt-2 flex flex-wrap gap-3">
-                      <a
-                        href={branch.facebookUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
-                      >
-                        Facebook Page <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
+                    <div className="pt-2">
+                      <SocialLinks variant="dark" size="sm" />
                     </div>
                   </div>
 
-                  {/* Embedded Google Map */}
                   <div className="overflow-hidden rounded-[12px] border border-[#E4E0D6] aspect-[4/3] bg-[#F7F4EE]">
                     <iframe
                       title={`${branch.name} Location Map`}
@@ -540,6 +521,20 @@ export default function BranchPage() {
         </div>
       </section>
 
+      {/* Principal's Full Message Modal */}
+      <Modal
+        open={principalModalOpen}
+        onClose={() => setPrincipalModalOpen(false)}
+        title={`Principal’s Desk — ${branch.shortName}`}
+        maxWidth="max-w-2xl"
+      >
+        <div className="space-y-4 text-[15px] text-[#5B6B63] leading-relaxed">
+          {branch.principalMessage.map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </div>
+      </Modal>
+
       {/* Lightbox Modal */}
       <AnimatePresence>
         {lightbox && (
@@ -548,7 +543,7 @@ export default function BranchPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0F3D2E]/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0F3D2E]/90 p-4 backdrop-blur-sm"
           >
             <button
               type="button"

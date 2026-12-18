@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { SITE_ASSETS } from '../data/siteData';
 import { BRANCHES } from '../data/branchesData';
+import SocialLinks from './SocialLinks';
 
 const CITIES_ORDER = ['Mumbai', 'Pune', 'Vadodara'];
 
@@ -53,6 +54,11 @@ export default function Navbar({ onOpenEnquiry }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  const [showAnnouncement, setShowAnnouncement] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return !sessionStorage.getItem('ths_bar_dismissed');
+  });
+
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -80,6 +86,11 @@ export default function Navbar({ onOpenEnquiry }) {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
+
+  const dismissBar = () => {
+    sessionStorage.setItem('ths_bar_dismissed', '1');
+    setShowAnnouncement(false);
+  };
 
   const searchIndex = useMemo(() => {
     const staticPages = [
@@ -114,29 +125,39 @@ export default function Navbar({ onOpenEnquiry }) {
 
   return (
     <>
-      {/* Slim Top Bar (36px) */}
-      <div className="bg-[#0F3D2E] text-white h-9 flex items-center text-[11px] sm:text-xs border-b border-white/10">
-        <div className="container-site flex items-center justify-between gap-2">
-          <span className="font-medium tracking-wide text-white/95 whitespace-nowrap">
-            Admissions Open 2027–28
-          </span>
-          <div className="flex items-center gap-4 sm:gap-6 shrink-0">
-            <a
-              href="tel:+918291116885"
-              className="hidden sm:inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors whitespace-nowrap"
-            >
-              <Phone className="h-3 w-3 text-[#C9A24B]" />
-              <span>+91 82911 16885</span>
-            </a>
-            <Link
-              to="/admission"
-              className="inline-flex items-center gap-1 font-semibold text-[#C9A24B] hover:text-white transition-colors whitespace-nowrap"
-            >
-              Enquire for Admission <ArrowRight className="h-3 w-3" />
-            </Link>
+      {/* Dismissible Slim Top Bar */}
+      {showAnnouncement && (
+        <div className="bg-[#0F3D2E] text-white h-9 flex items-center text-[11px] sm:text-xs border-b border-white/10">
+          <div className="container-site flex items-center justify-between gap-2">
+            <span className="font-medium tracking-wide text-white/95 whitespace-nowrap">
+              Admissions Open 2027–28
+            </span>
+            <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+              <a
+                href="tel:+918291116885"
+                className="hidden sm:inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors whitespace-nowrap"
+              >
+                <Phone className="h-3 w-3 text-[#C9A24B]" />
+                <span>+91 82911 16885</span>
+              </a>
+              <Link
+                to="/admission"
+                className="inline-flex items-center gap-1 font-semibold text-[#C9A24B] hover:text-white transition-colors whitespace-nowrap"
+              >
+                Enquire for Admission <ArrowRight className="h-3 w-3" />
+              </Link>
+              <button
+                type="button"
+                onClick={dismissBar}
+                aria-label="Dismiss announcement"
+                className="text-white/60 hover:text-white cursor-pointer p-0.5"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Main Sticky Header */}
       <header
@@ -147,10 +168,10 @@ export default function Navbar({ onOpenEnquiry }) {
         <div className="container-site">
           <div
             className={`flex items-center justify-between gap-4 transition-all duration-300 ${
-              scrolled ? 'h-[68px]' : 'h-[76px]'
+              scrolled ? 'h-[66px]' : 'h-[74px]'
             }`}
           >
-            {/* Logo ONLY (52-56px height, no adjacent text) */}
+            {/* Logo ONLY */}
             <Link to="/" className="shrink-0 flex items-center py-1" aria-label="Tree House High School Home">
               <img
                 src={SITE_ASSETS.logo}
@@ -210,7 +231,7 @@ export default function Navbar({ onOpenEnquiry }) {
                             <div className="grid grid-cols-3 gap-5">
                               {CITIES_ORDER.map((city) => (
                                 <div key={city}>
-                                  <p className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#0F3D2E] mb-2">
+                                  <p className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#0F3D2E] mb-2">
                                     <MapPin className="h-3.5 w-3.5 text-[#C8202F]" />
                                     {city}
                                   </p>
@@ -299,7 +320,7 @@ export default function Navbar({ onOpenEnquiry }) {
               <button
                 type="button"
                 onClick={onOpenEnquiry}
-                className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-[#C8202F] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-[#C8202F] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
               >
                 Enquire Now
               </button>
@@ -327,7 +348,11 @@ export default function Navbar({ onOpenEnquiry }) {
             className="fixed inset-0 z-50 xl:hidden bg-[#0F3D2E] text-white overflow-y-auto"
           >
             <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
-              <img src={SITE_ASSETS.logo} alt="Tree House High School" className="h-11 w-auto bg-white rounded-lg px-2 py-1" />
+              <img
+                src={SITE_ASSETS.logo}
+                alt="Tree House High School"
+                className="h-11 w-auto brightness-0 invert"
+              />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -353,7 +378,7 @@ export default function Navbar({ onOpenEnquiry }) {
                         onClick={() =>
                           setMobileAccordion(mobileAccordion === item.label ? null : item.label)
                         }
-                        className="flex w-full items-center justify-between py-3 text-lg font-display font-semibold text-white cursor-pointer"
+                        className="flex w-full items-center justify-between py-3 text-lg font-display text-white cursor-pointer"
                       >
                         {item.label}
                         <ChevronDown
@@ -378,7 +403,7 @@ export default function Navbar({ onOpenEnquiry }) {
                               >
                                 <span>{sub.label}</span>
                                 {sub.board && (
-                                  <span className="text-[10px] font-bold bg-white/10 px-2 py-0.5 rounded-full">
+                                  <span className="text-[10px] font-semibold bg-white/10 px-2 py-0.5 rounded-full">
                                     {sub.board}
                                   </span>
                                 )}
@@ -392,7 +417,7 @@ export default function Navbar({ onOpenEnquiry }) {
                     <NavLink
                       to={item.path}
                       className={({ isActive }) =>
-                        `block py-3 text-lg font-display font-semibold ${
+                        `block py-3 text-lg font-display ${
                           isActive ? 'text-[#C9A24B]' : 'text-white'
                         }`
                       }
@@ -403,17 +428,18 @@ export default function Navbar({ onOpenEnquiry }) {
                 </motion.div>
               ))}
 
-              <div className="pt-6">
+              <div className="pt-5 space-y-5 border-t border-white/15">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileOpen(false);
                     onOpenEnquiry();
                   }}
-                  className="flex w-full items-center justify-center rounded-full bg-[#C8202F] px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#A81A27] cursor-pointer"
+                  className="flex w-full items-center justify-center rounded-full bg-[#C8202F] px-6 py-3.5 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] cursor-pointer"
                 >
                   Enquire Now
                 </button>
+                <SocialLinks variant="dark" />
               </div>
             </div>
           </motion.div>
