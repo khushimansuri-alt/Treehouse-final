@@ -97,7 +97,11 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-white/15 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
           <p>© {CURRENT_YEAR} Tree House High School • Mira Education Trust. All rights reserved.</p>
-          <p>Affiliated to CBSE • CISCE (ICSE) • Cambridge CAIE (IGCSE) • GSEB &amp; NIOS</p>
+          <p className="text-center sm:text-right">
+            Affiliated to CBSE • CISCE (ICSE) • Cambridge CAIE (IGCSE) • GSEB &amp; NIOS{' '}
+            <span className="mx-1.5 text-white/30">|</span>{' '}
+            <span className="text-white/80 font-medium">Powered by eSchoolApp</span>
+          </p>
         </div>
       </div>
     </footer>
