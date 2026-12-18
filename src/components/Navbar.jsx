@@ -1,0 +1,490 @@
+import { useState, useEffect, useMemo } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ChevronDown,
+  Menu,
+  X,
+  Search,
+  ArrowRight,
+  Phone,
+  MapPin,
+} from 'lucide-react';
+import { SITE_ASSETS } from '../data/siteData';
+import { BRANCHES } from '../data/branchesData';
+
+const CITIES_ORDER = ['Mumbai', 'Pune', 'Vadodara'];
+
+const MAIN_NAV = [
+  { label: 'Home', path: '/' },
+  {
+    label: 'About',
+    children: [
+      { label: 'Introduction', path: '/introduction', description: 'Mira Education Trust & our legacy since 1993' },
+      { label: 'Our Aim', path: '/our-aim', description: 'Vision, mission & integral education philosophy' },
+    ],
+  },
+  {
+    label: 'Branches',
+    children: BRANCHES.map((b) => ({
+      label: b.shortName,
+      path: `/branches/${b.slug}`,
+      board: b.board,
+    })),
+  },
+  { label: 'Admission', path: '/admission' },
+  {
+    label: 'Curriculum',
+    children: [
+      { label: 'Curriculum – ICSE', path: '/curriculum/icse', description: 'CISCE Grade 10 spiral framework' },
+      { label: 'Curriculum – IGCSE', path: '/curriculum/igcse', description: 'Cambridge International Pathway' },
+      { label: 'Curriculum – CBSE', path: '/curriculum/cbse', description: 'Multidimensional child-centric approach' },
+    ],
+  },
+  { label: 'News', path: '/news-articles' },
+  { label: 'Testimonials', path: '/testimonials' },
+  { label: 'Contact', path: '/contact-us' },
+];
+
+export default function Navbar({ onOpenEnquiry }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileAccordion, setMobileAccordion] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const [prevPath, setPrevPath] = useState(location.pathname);
+  if (location.pathname !== prevPath) {
+    setPrevPath(location.pathname);
+    setMobileOpen(false);
+    setActiveDropdown(null);
+    setSearchOpen(false);
+  }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSearchOpen(false);
+        setActiveDropdown(null);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
+
+  const searchIndex = useMemo(() => {
+    const staticPages = [
+      { title: 'Home', subtitle: 'Main campus overview, awards & announcements', path: '/' },
+      { title: 'Introduction', subtitle: 'Mira Education Trust legacy since 1993', path: '/introduction' },
+      { title: 'Our Aim', subtitle: 'Vision, mission & integral education', path: '/our-aim' },
+      { title: 'Admission & Fee Rules', subtitle: 'Enquiry form, process & INR 300 prospectus', path: '/admission' },
+      { title: 'Curriculum – ICSE', subtitle: 'CISCE Grade 10 spiral framework', path: '/curriculum/icse' },
+      { title: 'Curriculum – IGCSE', subtitle: 'Cambridge International Pathway', path: '/curriculum/igcse' },
+      { title: 'Curriculum – CBSE', subtitle: 'Central Board of Secondary Education', path: '/curriculum/cbse' },
+      { title: 'News Articles & Press', subtitle: 'Newspaper clippings & media mentions', path: '/news-articles' },
+      { title: 'Testimonials', subtitle: 'Videos, Instagram reel & parent appreciation', path: '/testimonials' },
+      { title: 'Contact Us', subtitle: 'Enquiry form & all 7 campus directories', path: '/contact-us' },
+    ];
+    const branchPages = BRANCHES.map((b) => ({
+      title: b.name,
+      subtitle: `${b.board} • ${b.region}`,
+      path: `/branches/${b.slug}`,
+    }));
+    return [...staticPages, ...branchPages];
+  }, []);
+
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return searchIndex.slice(0, 6);
+    return searchIndex.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q)
+    );
+  }, [searchQuery, searchIndex]);
+
+  return (
+    <>
+      {/* Slim Top Bar (36px) */}
+      <div className="bg-[#0F3D2E] text-white h-9 flex items-center text-[11px] sm:text-xs border-b border-white/10">
+        <div className="container-site flex items-center justify-between gap-2">
+          <span className="font-medium tracking-wide text-white/95 whitespace-nowrap">
+            Admissions Open 2027–28
+          </span>
+          <div className="flex items-center gap-4 sm:gap-6 shrink-0">
+            <a
+              href="tel:+918291116885"
+              className="hidden sm:inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors whitespace-nowrap"
+            >
+              <Phone className="h-3 w-3 text-[#C9A24B]" />
+              <span>+91 82911 16885</span>
+            </a>
+            <Link
+              to="/admission"
+              className="inline-flex items-center gap-1 font-semibold text-[#C9A24B] hover:text-white transition-colors whitespace-nowrap"
+            >
+              Enquire for Admission <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Sticky Header */}
+      <header
+        className={`sticky top-0 z-50 bg-[#FFFFFF] transition-all duration-300 border-b border-[#E4E0D6] ${
+          scrolled ? 'shadow-md' : ''
+        }`}
+      >
+        <div className="container-site">
+          <div
+            className={`flex items-center justify-between gap-4 transition-all duration-300 ${
+              scrolled ? 'h-[68px]' : 'h-[76px]'
+            }`}
+          >
+            {/* Logo ONLY (52-56px height, no adjacent text) */}
+            <Link to="/" className="shrink-0 flex items-center py-1" aria-label="Tree House High School Home">
+              <img
+                src={SITE_ASSETS.logo}
+                alt="Tree House High School"
+                className={`w-auto object-contain transition-all duration-300 ${
+                  scrolled ? 'h-[48px]' : 'h-[54px]'
+                }`}
+              />
+            </Link>
+
+            {/* Desktop Navigation */}
+            <nav aria-label="Primary" className="hidden xl:flex items-center gap-0.5">
+              {MAIN_NAV.map((item) =>
+                item.children ? (
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => setActiveDropdown(item.label)}
+                    onMouseLeave={() => setActiveDropdown(null)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={activeDropdown === item.label}
+                      onClick={() =>
+                        setActiveDropdown(activeDropdown === item.label ? null : item.label)
+                      }
+                      className={`inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                        activeDropdown === item.label
+                          ? 'text-[#C8202F]'
+                          : 'text-[#14211B] hover:text-[#C8202F]'
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          activeDropdown === item.label ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence>
+                      {activeDropdown === item.label && item.label === 'Branches' && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 6 }}
+                          transition={{ duration: 0.16 }}
+                          className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[620px] z-50"
+                        >
+                          <div className="rounded-[12px] bg-[#FFFFFF] p-5 shadow-xl border border-[#E4E0D6]">
+                            <div className="mb-3 flex items-center justify-between border-b border-[#E4E0D6] pb-2.5">
+                              <span className="eyebrow text-[#C9A24B]">
+                                7 Campuses Grouped by City
+                              </span>
+                              <span className="text-xs text-[#5B6B63]">CBSE • ICSE • IGCSE • GSEB</span>
+                            </div>
+                            <div className="grid grid-cols-3 gap-5">
+                              {CITIES_ORDER.map((city) => (
+                                <div key={city}>
+                                  <p className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#0F3D2E] mb-2">
+                                    <MapPin className="h-3.5 w-3.5 text-[#C8202F]" />
+                                    {city}
+                                  </p>
+                                  <div className="space-y-1.5">
+                                    {BRANCHES.filter((b) => b.city === city).map((b) => (
+                                      <Link
+                                        key={b.slug}
+                                        to={`/branches/${b.slug}`}
+                                        className="block rounded-[8px] p-2 hover:bg-[#F7F4EE] transition-colors group"
+                                      >
+                                        <span className="block text-xs font-semibold text-[#14211B] group-hover:text-[#C8202F]">
+                                          {b.shortName}
+                                        </span>
+                                        <span className="block text-[11px] text-[#5B6B63]">
+                                          {b.board}
+                                        </span>
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+
+                      {activeDropdown === item.label && item.label !== 'Branches' && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 6 }}
+                          transition={{ duration: 0.16 }}
+                          className="absolute left-0 top-full pt-2 w-72 z-50"
+                        >
+                          <div className="rounded-[12px] bg-[#FFFFFF] p-2 shadow-xl border border-[#E4E0D6]">
+                            {item.children.map((sub) => (
+                              <Link
+                                key={sub.path}
+                                to={sub.path}
+                                className="block rounded-[8px] px-3.5 py-2.5 text-sm transition-colors hover:bg-[#F7F4EE] group"
+                              >
+                                <span className="block font-semibold text-[#14211B] group-hover:text-[#C8202F]">
+                                  {sub.label}
+                                </span>
+                                {sub.description && (
+                                  <span className="block text-xs text-[#5B6B63] mt-0.5">
+                                    {sub.description}
+                                  </span>
+                                )}
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    className={({ isActive }) =>
+                      `whitespace-nowrap px-3 py-2 text-sm font-semibold transition-colors ${
+                        isActive
+                          ? 'text-[#C8202F] underline underline-offset-8 decoration-2'
+                          : 'text-[#14211B] hover:text-[#C8202F]'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                )
+              )}
+            </nav>
+
+            {/* Right Actions */}
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search website"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E0D6] text-[#14211B] hover:bg-[#F7F4EE] transition-colors cursor-pointer"
+              >
+                <Search className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenEnquiry}
+                className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-[#C8202F] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#A81A27] transition-colors cursor-pointer"
+              >
+                Enquire Now
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label="Toggle navigation menu"
+                className="xl:hidden flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E0D6] text-[#14211B] hover:bg-[#F7F4EE] cursor-pointer"
+              >
+                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Full-Screen Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 xl:hidden bg-[#0F3D2E] text-white overflow-y-auto"
+          >
+            <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
+              <img src={SITE_ASSETS.logo} alt="Tree House High School" className="h-11 w-auto bg-white rounded-lg px-2 py-1" />
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close mobile menu"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="px-6 py-6 space-y-2">
+              {MAIN_NAV.map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: idx * 0.04 }}
+                >
+                  {item.children ? (
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMobileAccordion(mobileAccordion === item.label ? null : item.label)
+                        }
+                        className="flex w-full items-center justify-between py-3 text-lg font-display font-semibold text-white cursor-pointer"
+                      >
+                        {item.label}
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform ${
+                            mobileAccordion === item.label ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      <AnimatePresence>
+                        {mobileAccordion === item.label && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="pl-4 pb-3 space-y-1.5 border-l border-white/15"
+                          >
+                            {item.children.map((sub) => (
+                              <Link
+                                key={sub.path}
+                                to={sub.path}
+                                className="flex items-center justify-between py-1.5 text-sm text-white/85 hover:text-[#C9A24B]"
+                              >
+                                <span>{sub.label}</span>
+                                {sub.board && (
+                                  <span className="text-[10px] font-bold bg-white/10 px-2 py-0.5 rounded-full">
+                                    {sub.board}
+                                  </span>
+                                )}
+                              </Link>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ) : (
+                    <NavLink
+                      to={item.path}
+                      className={({ isActive }) =>
+                        `block py-3 text-lg font-display font-semibold ${
+                          isActive ? 'text-[#C9A24B]' : 'text-white'
+                        }`
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  )}
+                </motion.div>
+              ))}
+
+              <div className="pt-6">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenEnquiry();
+                  }}
+                  className="flex w-full items-center justify-center rounded-full bg-[#C8202F] px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#A81A27] cursor-pointer"
+                >
+                  Enquire Now
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Instant Search Modal */}
+      <AnimatePresence>
+        {searchOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] flex items-start justify-center bg-[#0F3D2E]/70 p-4 pt-20 backdrop-blur-sm"
+            onClick={() => setSearchOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: -16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.97 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-xl overflow-hidden rounded-[12px] bg-[#FFFFFF] shadow-2xl border border-[#E4E0D6]"
+            >
+              <div className="flex items-center gap-3 border-b border-[#E4E0D6] px-4 py-3.5">
+                <Search className="h-5 w-5 text-[#5B6B63]" />
+                <input
+                  type="text"
+                  autoFocus
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search branches, curricula (CBSE, ICSE, IGCSE), admissions..."
+                  className="w-full bg-transparent text-sm text-[#14211B] placeholder-[#5B6B63] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(false)}
+                  aria-label="Close search"
+                  className="rounded-lg p-1 text-[#5B6B63] hover:bg-[#F7F4EE] cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="max-h-80 overflow-y-auto p-2">
+                {searchResults.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-[#5B6B63]">
+                    No matching pages found for “{searchQuery}”.
+                  </p>
+                ) : (
+                  searchResults.map((item) => (
+                    <button
+                      key={item.path}
+                      type="button"
+                      onClick={() => {
+                        navigate(item.path);
+                        setSearchOpen(false);
+                      }}
+                      className="flex w-full items-center justify-between rounded-[8px] px-3.5 py-2.5 text-left hover:bg-[#F7F4EE] transition-colors cursor-pointer"
+                    >
+                      <div>
+                        <p className="text-sm font-semibold text-[#14211B]">{item.title}</p>
+                        <p className="text-xs text-[#5B6B63]">{item.subtitle}</p>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-[#C8202F]" />
+                    </button>
+                  ))
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
