@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Compass, Landmark, ShieldCheck, Sparkles } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { ImageReveal, Reveal } from '../components/Reveal';
 import { SITE_ASSETS } from '../data/siteData';
@@ -7,24 +7,28 @@ import { SITE_ASSETS } from '../data/siteData';
 const PILLARS = [
   {
     num: '01',
+    icon: Landmark,
     title: 'Mira Education Trust (Est. 1993)',
     description:
       'Managing Kindergarten, Primary, Secondary, and Higher Secondary schools across Maharashtra, Gujarat & Rajasthan across CBSE, ICSE, IGCSE, GSEB & NIOS.',
   },
   {
     num: '02',
+    icon: Compass,
     title: 'Integral Education Philosophy',
     description:
       'Harmoniously uniting the spirit of the East with the scientific temper of the West — nurturing Knowledge, Ananda (Joy), and Existence.',
   },
   {
     num: '03',
+    icon: Sparkles,
     title: 'Fun-Filled & Stimulating Learning',
     description:
       'Creating a creative, warm, and encouraging classroom atmosphere where children develop curiosity, confidence, and independent work habits.',
   },
   {
     num: '04',
+    icon: ShieldCheck,
     title: 'Holistic Infrastructure & Playgrounds',
     description:
       'Ultra-modern academic buildings paired with open sports playgrounds, 24×7 CCTV safety, and activity spaces for balanced physical & mental growth.',
@@ -87,19 +91,39 @@ export default function IntroductionPage() {
             </div>
           </div>
 
-          {/* Editorial Numbered Ledger */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 border-t border-[#E7EAE5] pt-14">
-            {PILLARS.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 0.06} className="space-y-3">
-                <span className="font-display text-3xl font-semibold text-[#C8202F]">
-                  {item.num}
-                </span>
-                <h3 className="font-display text-2xl font-semibold text-[#0B3D35]">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#59635F] leading-relaxed">{item.description}</p>
-              </Reveal>
-            ))}
+          {/* Editorial Numbered Pillars */}
+          <div className="border-t border-[#E7EAE5] pt-14">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {PILLARS.map((item, idx) => {
+                const isRed = idx % 2 === 1;
+                return (
+                  <Reveal key={item.title} delay={idx * 0.06} className="h-full">
+                    <div className="group flex h-full flex-col rounded-[20px] bg-[#FAF8F2] p-6 sm:p-7 border-2 border-[#E7EAE5] hover:border-[#064E3B] hover:bg-[#FFFFFF] hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(6,78,59,0.10)] transition-all duration-300">
+                      <div className="flex items-center justify-between mb-5">
+                        <div
+                          className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors duration-300 ${
+                            isRed
+                              ? 'bg-[#C8202F]/10 text-[#C8202F] group-hover:bg-[#C8202F] group-hover:text-white'
+                              : 'bg-[#064E3B]/10 text-[#064E3B] group-hover:bg-[#064E3B] group-hover:text-white'
+                          }`}
+                        >
+                          <item.icon className="h-5 w-5" strokeWidth={1.85} />
+                        </div>
+                        <span className="rounded-full bg-white px-3 py-1 font-display text-sm font-bold text-[#C8202F] border border-[#E7EAE5] shadow-2xs">
+                          {item.num}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-[1.2rem] font-bold leading-snug text-[#172B2A] group-hover:text-[#064E3B] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2.5 text-[14.5px] text-[#59635F] leading-[1.65]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -166,7 +166,7 @@ export default function HeroSection({ onOpenEnquiry }) {
       onBlurCapture={() => setPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative overflow-hidden bg-[#062938] text-white"
+      className="relative overflow-hidden bg-[#064E3B] text-white"
     >
       {/* Background Slide Image & Atmospheric Overlays */}
       <AnimatePresence mode="wait">
@@ -186,9 +186,9 @@ export default function HeroSection({ onOpenEnquiry }) {
             className="h-full w-full object-cover object-[64%_22%] sm:object-[60%_25%] lg:object-[66%_center]"
           />
           {/* Deep navy/teal readability gradient */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#051F2B]/95 via-[#062938]/75 to-[#062938]/20 lg:from-[#051F2B]/92 lg:via-[#062938]/55 lg:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#06342A]/95 via-[#064E3B]/75 to-[#064E3B]/20 lg:from-[#06342A]/92 lg:via-[#064E3B]/55 lg:to-transparent" />
           {/* Mobile bottom/top legibility scrim */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#051F2B]/70 via-transparent to-[#051F2B]/85 lg:from-[#051F2B]/40 lg:via-transparent lg:to-[#051F2B]/55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#06342A]/70 via-transparent to-[#06342A]/85 lg:from-[#06342A]/40 lg:via-transparent lg:to-[#06342A]/55" />
         </motion.div>
       </AnimatePresence>
 
@@ -197,7 +197,7 @@ export default function HeroSection({ onOpenEnquiry }) {
         type="button"
         onClick={goPrev}
         aria-label="Previous slide"
-        className="hidden md:flex absolute left-3 xl:left-5 top-1/2 -translate-y-1/2 z-30 h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#051F2B]/45 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white/60 cursor-pointer"
+        className="hidden md:flex absolute left-3 xl:left-5 top-1/2 -translate-y-1/2 z-30 h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#06342A]/45 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white/60 cursor-pointer"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
@@ -205,7 +205,7 @@ export default function HeroSection({ onOpenEnquiry }) {
         type="button"
         onClick={goNext}
         aria-label="Next slide"
-        className="hidden md:flex absolute right-3 xl:right-5 top-1/2 -translate-y-1/2 z-30 h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#051F2B]/45 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white/60 cursor-pointer"
+        className="hidden md:flex absolute right-3 xl:right-5 top-1/2 -translate-y-1/2 z-30 h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#06342A]/45 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white/60 cursor-pointer"
       >
         <ChevronRight className="h-5 w-5" />
       </button>
@@ -317,9 +317,9 @@ export default function HeroSection({ onOpenEnquiry }) {
 
                   <a
                     href="#campuses"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/55 bg-[#051F2B]/40 px-5 py-3 text-[13.5px] font-semibold text-white backdrop-blur-md transition-all hover:bg-white hover:text-[#062938]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/55 bg-[#06342A]/40 px-5 py-3 text-[13.5px] font-semibold text-white backdrop-blur-md transition-all hover:bg-white hover:text-[#064E3B]"
                   >
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#062938]">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#064E3B]">
                       <Play className="h-2.5 w-2.5 fill-current ml-0.5" />
                     </span>
                     Explore Campus Tour
@@ -443,7 +443,7 @@ export default function HeroSection({ onOpenEnquiry }) {
                         value={form.childName}
                         onChange={handleFieldChange}
                         placeholder="Student's Full Name *"
-                        className="w-full rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-10 pr-3.5 text-[13.5px] text-[#172B2A] placeholder:text-[#6B7280] focus:bg-white focus:border-[#062938] focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-10 pr-3.5 text-[13.5px] text-[#172B2A] placeholder:text-[#6B7280] focus:bg-white focus:border-[#064E3B] focus:outline-none transition-colors"
                       />
                     </div>
                     {errors.childName && (
@@ -469,7 +469,7 @@ export default function HeroSection({ onOpenEnquiry }) {
                         value={form.mobile}
                         onChange={handleFieldChange}
                         placeholder="10-digit Mobile Number *"
-                        className="w-full rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-10 pr-3.5 text-[13.5px] text-[#172B2A] placeholder:text-[#6B7280] focus:bg-white focus:border-[#062938] focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-10 pr-3.5 text-[13.5px] text-[#172B2A] placeholder:text-[#6B7280] focus:bg-white focus:border-[#064E3B] focus:outline-none transition-colors"
                       />
                     </div>
                     {errors.mobile && (
@@ -492,7 +492,7 @@ export default function HeroSection({ onOpenEnquiry }) {
                           name="studentClass"
                           value={form.studentClass}
                           onChange={handleFieldChange}
-                          className="w-full appearance-none rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-8 pr-6 text-[12.5px] sm:text-[13px] text-[#172B2A] focus:bg-white focus:border-[#062938] focus:outline-none transition-colors cursor-pointer"
+                          className="w-full appearance-none rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-8 pr-6 text-[12.5px] sm:text-[13px] text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none transition-colors cursor-pointer"
                         >
                           <option value="">Class *</option>
                           {CLASS_OPTIONS.map((cls) => (
@@ -521,7 +521,7 @@ export default function HeroSection({ onOpenEnquiry }) {
                           name="session"
                           value={form.session}
                           onChange={handleFieldChange}
-                          className="w-full appearance-none rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-8 pr-6 text-[12.5px] sm:text-[13px] text-[#172B2A] focus:bg-white focus:border-[#062938] focus:outline-none transition-colors cursor-pointer"
+                          className="w-full appearance-none rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-8 pr-6 text-[12.5px] sm:text-[13px] text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none transition-colors cursor-pointer"
                         >
                           {SESSION_OPTIONS.map((s) => (
                             <option key={s} value={s}>

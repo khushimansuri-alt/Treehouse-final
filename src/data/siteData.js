@@ -348,6 +348,32 @@ export const TESTIMONIALS_DATA = {
     embedUrl: 'https://www.instagram.com/reel/DeUiG-UIsP1/embed/',
     url: 'https://www.instagram.com/reel/DeUiG-UIsP1/',
   },
+  instagramReels: [
+    {
+      id: 'Df32gLkMr5g',
+      title: 'Campus Celebrations & Student Life',
+      url: 'https://www.instagram.com/treehousehighschoolcbse/reel/Df32gLkMr5g/',
+      embedUrl: 'https://www.instagram.com/reel/Df32gLkMr5g/embed/',
+    },
+    {
+      id: 'Dfi1TNUK4fS',
+      title: 'Classroom Learning & Activities',
+      url: 'https://www.instagram.com/treehousehighschoolcbse/reel/Dfi1TNUK4fS/',
+      embedUrl: 'https://www.instagram.com/reel/Dfi1TNUK4fS/embed/',
+    },
+    {
+      id: 'DfcCxOJR7Ks',
+      title: 'Co-Curricular & Creative Highlights',
+      url: 'https://www.instagram.com/treehousehighschoolcbse/reel/DfcCxOJR7Ks/',
+      embedUrl: 'https://www.instagram.com/reel/DfcCxOJR7Ks/embed/',
+    },
+    {
+      id: 'De8u9tQMok8',
+      title: 'Events & Achievements at TreeHouse',
+      url: 'https://www.instagram.com/treehousehighschoolcbse/reel/De8u9tQMok8/',
+      embedUrl: 'https://www.instagram.com/reel/De8u9tQMok8/embed/',
+    },
+  ],
   appreciationLetter: {
     title: 'Excellent Initiative by Tree House High School!',
     subtitle: 'Appreciation for the Science Exhibition — Karvenagar, Pune',
