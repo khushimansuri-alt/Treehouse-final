@@ -11,6 +11,7 @@ import {
   ChevronRight,
   GraduationCap,
   Loader2,
+  MapPin,
   Phone,
   Play,
   Send,
@@ -22,6 +23,7 @@ import {
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { HERO_SLIDES, SITE_ASSETS } from '../data/siteData';
+import { BRANCHES } from '../data/branchesData';
 import { submitSchoolForm } from '../services/formService';
 import MagneticButton from './MagneticButton';
 
@@ -60,6 +62,7 @@ export default function HeroSection({ onOpenEnquiry }) {
   const [form, setForm] = useState({
     childName: '',
     mobile: '',
+    branch: '',
     studentClass: '',
     session: '2027–28',
     honeypot: '',
@@ -121,6 +124,9 @@ export default function HeroSection({ onOpenEnquiry }) {
     if (!/^[6-9]\d{9}$/.test(digits) || digits.length !== 10) {
       next.mobile = 'Enter a valid 10-digit mobile number.';
     }
+    if (!form.branch) {
+      next.branch = 'Please select a campus.';
+    }
     if (!form.studentClass) {
       next.studentClass = 'Please select a class.';
     }
@@ -146,7 +152,7 @@ export default function HeroSection({ onOpenEnquiry }) {
           phone: form.mobile.replace(/\D/g, ''),
           studentClass: form.studentClass,
           session: form.session,
-          campus: 'Virar (CBSE)',
+          campus: form.branch,
         },
       });
       setSubmittedCampus(res.campus);
@@ -404,6 +410,7 @@ export default function HeroSection({ onOpenEnquiry }) {
                         setForm({
                           childName: '',
                           mobile: '',
+                          branch: '',
                           studentClass: '',
                           session: '2027–28',
                           honeypot: '',
@@ -475,6 +482,36 @@ export default function HeroSection({ onOpenEnquiry }) {
                     {errors.mobile && (
                       <p className="mt-1 text-[11.5px] font-medium text-[#D91E2A]">
                         {errors.mobile}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Campus Dropdown */}
+                  <div>
+                    <label htmlFor="hero-campus" className="sr-only">
+                      Campus
+                    </label>
+                    <div className="relative">
+                      <MapPin className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5B6B63]" />
+                      <select
+                        id="hero-campus"
+                        name="branch"
+                        value={form.branch}
+                        onChange={handleFieldChange}
+                        className="w-full appearance-none rounded-xl border border-[#E7EAE5] bg-[#F5F6F8] py-2.5 pl-10 pr-8 text-[13.5px] text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none transition-colors cursor-pointer"
+                      >
+                        <option value="">Select Campus *</option>
+                        {BRANCHES.map((b) => (
+                          <option key={b.slug} value={b.shortName}>
+                            {b.shortName} ({b.city})
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#5B6B63]" />
+                    </div>
+                    {errors.branch && (
+                      <p className="mt-1 text-[11.5px] font-medium text-[#D91E2A]">
+                        {errors.branch}
                       </p>
                     )}
                   </div>

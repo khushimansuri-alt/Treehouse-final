@@ -192,6 +192,72 @@ export default function HomePage({ onOpenEnquiry, onOpenCampusSelector, onOpenBr
         </div>
       </section>
 
+      {/* NATIONAL SPOTLIGHT VIDEO (Highlighted after Top Banner) */}
+      <section className="section-pad bg-[#FAF8F2] border-b border-[#E7EAE5]">
+        <div className="container-site">
+          <div className="rounded-[24px] bg-[#FFFFFF] p-6 sm:p-8 lg:p-10 border-2 border-[#E7EAE5] border-l-4 border-l-[#064E3B] shadow-[0_16px_42px_rgba(6,78,59,0.08)]">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-center">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="inline-flex items-center gap-2.5">
+                  <span className="h-[2px] w-7 rounded-full bg-[#C8202F]" />
+                  <span className="eyebrow text-[#064E3B] font-bold">National Spotlight</span>
+                </div>
+                <h2 className="text-fluid-h2 text-[#172B2A] max-w-[28ch]">
+                  Pariksha Pe Charcha with PM Narendra Modi
+                </h2>
+                <p className="text-[15px] text-[#59635F] max-w-[54ch] leading-relaxed">
+                  Class 10 student <strong className="text-[#172B2A]">Kenny Patel</strong> (Baroda GSEB) interacted with Hon’ble PM <strong className="text-[#172B2A]">Shri Narendra Modi</strong> on exam stress and effective revision strategies.
+                </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <a
+                    href="https://www.youtube.com/watch?v=fsZlCxShXvA&feature=youtu.be"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-6 py-2.5 text-[13.5px] font-semibold text-white shadow-sm hover:bg-[#A81A27] transition-colors"
+                  >
+                    Watch Interaction <ExternalLink className="h-4 w-4" />
+                  </a>
+                  <Link
+                    to="/news-articles"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#064E3B]/30 bg-[#FAF8F2] px-6 py-2.5 text-[13.5px] font-semibold text-[#064E3B] hover:bg-[#064E3B] hover:text-white transition-colors"
+                  >
+                    Media Highlights
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <button
+                  type="button"
+                  onClick={() => setVideoModalUrl('https://www.youtube-nocookie.com/embed/nHw-1UOu0qk?autoplay=1')}
+                  aria-label="Play ABP SmartEd Conclave 2026 Panel Video"
+                  className="group relative w-full overflow-hidden rounded-[18px] bg-[#172B2A] border border-[#E7EAE5] shadow-lg aspect-video cursor-pointer text-left"
+                >
+                  <img
+                    src="/assets/gallery/abp-smarted-thumbnail.jpg"
+                    alt="ABP SmartEd Conclave 2026 Panel"
+                    loading="lazy"
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#064E3B]/90 via-[#064E3B]/20 to-transparent" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#C8202F] text-white shadow-xl ring-4 ring-white/30 transition-transform duration-300 group-hover:scale-110">
+                      <Play className="h-7 w-7 fill-current ml-1" />
+                    </span>
+                  </div>
+                  <div className="absolute bottom-5 left-6 right-6">
+                    <span className="eyebrow text-[#EAB308] block">Click to Play Video</span>
+                    <p className="mt-1 text-fluid-h3 text-white">
+                      ABP SmartEd Conclave 2026 • The Future of Education
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 3. WHY TREE HOUSE */}
       <WhyChooseUsSection />
 
@@ -257,67 +323,6 @@ export default function HomePage({ onOpenEnquiry, onOpenCampusSelector, onOpenBr
                   className="h-full w-full object-cover"
                 />
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. NATIONAL SPOTLIGHT VIDEO */}
-      <section className="section-pad bg-[#064E3B] text-white">
-        <div className="container-site">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="eyebrow text-[#EAB308] block">National Spotlight</span>
-              <h2 className="text-fluid-h2 text-white max-w-[28ch]">
-                Pariksha Pe Charcha with PM Narendra Modi
-              </h2>
-              <p className="text-[15px] text-white/85 max-w-[54ch]">
-                Class 10 student <strong>Kenny Patel</strong> (Baroda GSEB) interacted with Hon’ble PM <strong>Shri Narendra Modi</strong> on exam stress and effective revision strategies.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <a
-                  href="https://www.youtube.com/watch?v=fsZlCxShXvA&feature=youtu.be"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#C8202F] px-6 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#A81A27] transition-colors"
-                >
-                  Watch Interaction <ExternalLink className="h-4 w-4" />
-                </a>
-                <Link
-                  to="/news-articles"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-2.5 text-[13.5px] font-semibold text-white hover:bg-white/10 transition-colors"
-                >
-                  Media Highlights
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <button
-                type="button"
-                onClick={() => setVideoModalUrl('https://www.youtube-nocookie.com/embed/nHw-1UOu0qk?autoplay=1')}
-                aria-label="Play ABP SmartEd Conclave 2026 Panel Video"
-                className="group relative w-full overflow-hidden rounded-[12px] bg-[#172B2A] shadow-2xl aspect-video cursor-pointer text-left"
-              >
-                <img
-                  src="/assets/gallery/abp-smarted-thumbnail.jpg"
-                  alt="ABP SmartEd Conclave 2026 Panel"
-                  loading="lazy"
-                  className="h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#064E3B]/90 via-transparent to-transparent" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#C8202F] text-white shadow-xl ring-4 ring-white/25 transition-transform duration-300 group-hover:scale-110">
-                    <Play className="h-7 w-7 fill-current ml-1" />
-                  </span>
-                </div>
-                <div className="absolute bottom-5 left-6 right-6">
-                  <span className="eyebrow text-[#EAB308] block">Click to Play Video</span>
-                  <p className="mt-1 text-fluid-h3 text-white">
-                    ABP SmartEd Conclave 2026 • The Future of Education
-                  </p>
-                </div>
-              </button>
             </div>
           </div>
         </div>
