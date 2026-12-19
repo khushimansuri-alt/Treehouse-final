@@ -9,7 +9,7 @@ export default function EnquiryModal({ open, onClose, defaultBranch = '', onToas
 
   return (
     <Modal open={open} onClose={handleClose} title="Admission Enquiry 2027–28" maxWidth="max-w-xl">
-      <p className="text-xs text-[#5B6B63] mb-4">
+      <p className="text-xs text-[#59635F] mb-4">
         Fill in your details and our campus admissions counsellor will call you within 1 working day.
       </p>
       <EnquiryForm

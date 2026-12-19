@@ -101,10 +101,10 @@ export default function EnquiryForm({
       `Hello ${submittedCampus.name}, I submitted an enquiry for ${form.childName} (${form.studentClass}). Parent: ${form.parentName}, Phone: ${form.mobile}`
     )}`;
     return (
-      <div className="rounded-[12px] bg-[#F7F4EE] p-6 text-center border border-[#E4E0D6]">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-[#0F3D2E]" />
-        <h3 className="mt-3 text-fluid-h3 text-[#14211B]">Enquiry Submitted</h3>
-        <p className="mt-1.5 text-sm text-[#5B6B63]">
+      <div className="rounded-[12px] bg-[#FAF8F2] p-6 text-center border border-[#E7EAE5]">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-[#064E3B]" />
+        <h3 className="mt-3 text-fluid-h3 text-[#172B2A]">Enquiry Submitted</h3>
+        <p className="mt-1.5 text-sm text-[#59635F]">
           We’ll call you within 1 working day from <strong>{submittedCampus.shortName}</strong> ({submittedCampus.email}).
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
@@ -133,7 +133,7 @@ export default function EnquiryForm({
                 honeypot: '',
               });
             }}
-            className="rounded-full border border-[#E4E0D6] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#14211B] hover:border-[#0F3D2E] cursor-pointer"
+            className="rounded-full border border-[#E7EAE5] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#172B2A] hover:border-[#064E3B] cursor-pointer"
           >
             New Enquiry
           </button>
@@ -143,12 +143,12 @@ export default function EnquiryForm({
   }
 
   return (
-    <div className={compact ? '' : 'rounded-[12px] bg-[#FFFFFF] p-6 sm:p-7 border border-[#E4E0D6]'}>
+    <div className={compact ? '' : 'rounded-[12px] bg-[#FFFFFF] p-6 sm:p-7 border border-[#E7EAE5]'}>
       {!compact && (
         <div className="mb-5">
           <span className="eyebrow text-[#C8202F] block">Academic Year 2027 – 28</span>
-          <h2 className="mt-1 text-fluid-h3 text-[#14211B]">{title}</h2>
-          <p className="mt-1 text-xs text-[#5B6B63]">We’ll call you within 1 working day.</p>
+          <h2 className="mt-1 text-fluid-h3 text-[#172B2A]">{title}</h2>
+          <p className="mt-1 text-xs text-[#59635F]">We’ll call you within 1 working day.</p>
         </div>
       )}
 
@@ -166,7 +166,7 @@ export default function EnquiryForm({
         />
 
         <div>
-          <label className="block text-xs font-semibold text-[#14211B] mb-1">
+          <label className="block text-xs font-semibold text-[#172B2A] mb-1">
             Student Name *
           </label>
           <input
@@ -175,13 +175,13 @@ export default function EnquiryForm({
             value={form.childName}
             onChange={handleChange}
             placeholder="Student's full name"
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none"
           />
           {errors.childName && <p className="mt-1 text-xs text-[#C8202F]">{errors.childName}</p>}
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#14211B] mb-1">
+          <label className="block text-xs font-semibold text-[#172B2A] mb-1">
             Parent Name *
           </label>
           <input
@@ -190,13 +190,13 @@ export default function EnquiryForm({
             value={form.parentName}
             onChange={handleChange}
             placeholder="Parent's full name"
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none"
           />
           {errors.parentName && <p className="mt-1 text-xs text-[#C8202F]">{errors.parentName}</p>}
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#14211B] mb-1">
+          <label className="block text-xs font-semibold text-[#172B2A] mb-1">
             Mobile Number *
           </label>
           <input
@@ -205,13 +205,13 @@ export default function EnquiryForm({
             value={form.mobile}
             onChange={handleChange}
             placeholder="10-digit mobile number"
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none"
           />
           {errors.mobile && <p className="mt-1 text-xs text-[#C8202F]">{errors.mobile}</p>}
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#14211B] mb-1">
+          <label className="block text-xs font-semibold text-[#172B2A] mb-1">
             Email (Optional)
           </label>
           <input
@@ -220,19 +220,19 @@ export default function EnquiryForm({
             value={form.email}
             onChange={handleChange}
             placeholder="name@example.com"
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#14211B] mb-1">
+          <label className="block text-xs font-semibold text-[#172B2A] mb-1">
             Campus *
           </label>
           <select
             name="branch"
             value={form.branch}
             onChange={handleChange}
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none"
           >
             <option value="">Select Campus</option>
             {BRANCHES.map((b) => (
@@ -245,14 +245,14 @@ export default function EnquiryForm({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#14211B] mb-1">
+          <label className="block text-xs font-semibold text-[#172B2A] mb-1">
             Class Applying For *
           </label>
           <select
             name="studentClass"
             value={form.studentClass}
             onChange={handleChange}
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none"
           >
             <option value="">Select Class</option>
             {CLASS_OPTIONS.map((cls) => (
@@ -267,7 +267,7 @@ export default function EnquiryForm({
         </div>
 
         <div className="sm:col-span-2">
-          <label className="block text-xs font-semibold text-[#14211B] mb-1">
+          <label className="block text-xs font-semibold text-[#172B2A] mb-1">
             Message (Optional)
           </label>
           <textarea
@@ -276,18 +276,18 @@ export default function EnquiryForm({
             value={form.message}
             onChange={handleChange}
             placeholder="Any questions for the campus office..."
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2 text-sm text-[#14211B] focus:bg-white focus:border-[#0F3D2E] focus:outline-none"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2 text-sm text-[#172B2A] focus:bg-white focus:border-[#064E3B] focus:outline-none"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label className="flex items-start gap-2 text-xs text-[#5B6B63] cursor-pointer">
+          <label className="flex items-start gap-2 text-xs text-[#59635F] cursor-pointer">
             <input
               type="checkbox"
               name="consent"
               checked={form.consent}
               onChange={handleChange}
-              className="mt-0.5 rounded border-[#E4E0D6] accent-[#0F3D2E]"
+              className="mt-0.5 rounded border-[#E7EAE5] accent-[#064E3B]"
             />
             <span>I authorise Tree House High School to contact me via phone, SMS, or WhatsApp regarding admissions.</span>
           </label>

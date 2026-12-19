@@ -127,7 +127,7 @@ export default function Navbar({ onOpenEnquiry }) {
     <>
       {/* Dismissible Slim Top Bar */}
       {showAnnouncement && (
-        <div className="bg-[#0F3D2E] text-white h-9 flex items-center text-[11px] sm:text-xs border-b border-white/10">
+        <div className="bg-[#064E3B] text-white h-9 flex items-center text-[11px] sm:text-xs border-b border-white/10">
           <div className="container-site flex items-center justify-between gap-2">
             <span className="font-medium tracking-wide text-white/95 whitespace-nowrap">
               Admissions Open 2027–28
@@ -137,12 +137,12 @@ export default function Navbar({ onOpenEnquiry }) {
                 href="tel:+918291116885"
                 className="hidden sm:inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors whitespace-nowrap"
               >
-                <Phone className="h-3 w-3 text-[#C9A24B]" />
+                <Phone className="h-3 w-3 text-[#EAB308]" />
                 <span>+91 82911 16885</span>
               </a>
               <Link
                 to="/admission"
-                className="inline-flex items-center gap-1 font-semibold text-[#C9A24B] hover:text-white transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 font-semibold text-[#EAB308] hover:text-white transition-colors whitespace-nowrap"
               >
                 Enquire for Admission <ArrowRight className="h-3 w-3" />
               </Link>
@@ -161,7 +161,7 @@ export default function Navbar({ onOpenEnquiry }) {
 
       {/* Main Sticky Header */}
       <header
-        className={`sticky top-0 z-50 bg-[#FFFFFF] transition-all duration-300 border-b border-[#E4E0D6] ${
+        className={`sticky top-0 z-50 bg-[#FFFFFF] transition-all duration-300 border-b border-[#E7EAE5] ${
           scrolled ? 'shadow-md' : ''
         }`}
       >
@@ -201,7 +201,7 @@ export default function Navbar({ onOpenEnquiry }) {
                       className={`inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                         activeDropdown === item.label
                           ? 'text-[#C8202F]'
-                          : 'text-[#14211B] hover:text-[#C8202F]'
+                          : 'text-[#172B2A] hover:text-[#C8202F]'
                       }`}
                     >
                       {item.label}
@@ -221,17 +221,17 @@ export default function Navbar({ onOpenEnquiry }) {
                           transition={{ duration: 0.16 }}
                           className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[620px] z-50"
                         >
-                          <div className="rounded-[12px] bg-[#FFFFFF] p-5 shadow-xl border border-[#E4E0D6]">
-                            <div className="mb-3 flex items-center justify-between border-b border-[#E4E0D6] pb-2.5">
-                              <span className="eyebrow text-[#C9A24B]">
+                          <div className="rounded-[12px] bg-[#FFFFFF] p-5 shadow-xl border border-[#E7EAE5]">
+                            <div className="mb-3 flex items-center justify-between border-b border-[#E7EAE5] pb-2.5">
+                              <span className="eyebrow text-[#EAB308]">
                                 7 Campuses Grouped by City
                               </span>
-                              <span className="text-xs text-[#5B6B63]">CBSE • ICSE • IGCSE • GSEB</span>
+                              <span className="text-xs text-[#59635F]">CBSE • ICSE • IGCSE • GSEB</span>
                             </div>
                             <div className="grid grid-cols-3 gap-5">
                               {CITIES_ORDER.map((city) => (
                                 <div key={city}>
-                                  <p className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#0F3D2E] mb-2">
+                                  <p className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#064E3B] mb-2">
                                     <MapPin className="h-3.5 w-3.5 text-[#C8202F]" />
                                     {city}
                                   </p>
@@ -240,12 +240,12 @@ export default function Navbar({ onOpenEnquiry }) {
                                       <Link
                                         key={b.slug}
                                         to={`/branches/${b.slug}`}
-                                        className="block rounded-[8px] p-2 hover:bg-[#F7F4EE] transition-colors group"
+                                        className="block rounded-[8px] p-2 hover:bg-[#FAF8F2] transition-colors group"
                                       >
-                                        <span className="block text-xs font-semibold text-[#14211B] group-hover:text-[#C8202F]">
+                                        <span className="block text-xs font-semibold text-[#172B2A] group-hover:text-[#C8202F]">
                                           {b.shortName}
                                         </span>
-                                        <span className="block text-[11px] text-[#5B6B63]">
+                                        <span className="block text-[11px] text-[#59635F]">
                                           {b.board}
                                         </span>
                                       </Link>
@@ -266,18 +266,18 @@ export default function Navbar({ onOpenEnquiry }) {
                           transition={{ duration: 0.16 }}
                           className="absolute left-0 top-full pt-2 w-72 z-50"
                         >
-                          <div className="rounded-[12px] bg-[#FFFFFF] p-2 shadow-xl border border-[#E4E0D6]">
+                          <div className="rounded-[12px] bg-[#FFFFFF] p-2 shadow-xl border border-[#E7EAE5]">
                             {item.children.map((sub) => (
                               <Link
                                 key={sub.path}
                                 to={sub.path}
-                                className="block rounded-[8px] px-3.5 py-2.5 text-sm transition-colors hover:bg-[#F7F4EE] group"
+                                className="block rounded-[8px] px-3.5 py-2.5 text-sm transition-colors hover:bg-[#FAF8F2] group"
                               >
-                                <span className="block font-semibold text-[#14211B] group-hover:text-[#C8202F]">
+                                <span className="block font-semibold text-[#172B2A] group-hover:text-[#C8202F]">
                                   {sub.label}
                                 </span>
                                 {sub.description && (
-                                  <span className="block text-xs text-[#5B6B63] mt-0.5">
+                                  <span className="block text-xs text-[#59635F] mt-0.5">
                                     {sub.description}
                                   </span>
                                 )}
@@ -296,7 +296,7 @@ export default function Navbar({ onOpenEnquiry }) {
                       `whitespace-nowrap px-3 py-2 text-sm font-semibold transition-colors ${
                         isActive
                           ? 'text-[#C8202F] underline underline-offset-8 decoration-2'
-                          : 'text-[#14211B] hover:text-[#C8202F]'
+                          : 'text-[#172B2A] hover:text-[#C8202F]'
                       }`
                     }
                   >
@@ -312,7 +312,7 @@ export default function Navbar({ onOpenEnquiry }) {
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search website"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E0D6] text-[#14211B] hover:bg-[#F7F4EE] transition-colors cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E7EAE5] text-[#172B2A] hover:bg-[#FAF8F2] transition-colors cursor-pointer"
               >
                 <Search className="h-4 w-4" />
               </button>
@@ -329,7 +329,7 @@ export default function Navbar({ onOpenEnquiry }) {
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label="Toggle navigation menu"
-                className="xl:hidden flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E0D6] text-[#14211B] hover:bg-[#F7F4EE] cursor-pointer"
+                className="xl:hidden flex h-10 w-10 items-center justify-center rounded-full border border-[#E7EAE5] text-[#172B2A] hover:bg-[#FAF8F2] cursor-pointer"
               >
                 {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -345,7 +345,7 @@ export default function Navbar({ onOpenEnquiry }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 xl:hidden bg-[#0F3D2E] text-white overflow-y-auto"
+            className="fixed inset-0 z-50 xl:hidden bg-[#064E3B] text-white overflow-y-auto"
           >
             <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
               <img
@@ -399,7 +399,7 @@ export default function Navbar({ onOpenEnquiry }) {
                               <Link
                                 key={sub.path}
                                 to={sub.path}
-                                className="flex items-center justify-between py-1.5 text-sm text-white/85 hover:text-[#C9A24B]"
+                                className="flex items-center justify-between py-1.5 text-sm text-white/85 hover:text-[#EAB308]"
                               >
                                 <span>{sub.label}</span>
                                 {sub.board && (
@@ -418,7 +418,7 @@ export default function Navbar({ onOpenEnquiry }) {
                       to={item.path}
                       className={({ isActive }) =>
                         `block py-3 text-lg font-display ${
-                          isActive ? 'text-[#C9A24B]' : 'text-white'
+                          isActive ? 'text-[#EAB308]' : 'text-white'
                         }`
                       }
                     >
@@ -453,7 +453,7 @@ export default function Navbar({ onOpenEnquiry }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] flex items-start justify-center bg-[#0F3D2E]/70 p-4 pt-20 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] flex items-start justify-center bg-[#064E3B]/70 p-4 pt-20 backdrop-blur-sm"
             onClick={() => setSearchOpen(false)}
           >
             <motion.div
@@ -461,30 +461,30 @@ export default function Navbar({ onOpenEnquiry }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl overflow-hidden rounded-[12px] bg-[#FFFFFF] shadow-2xl border border-[#E4E0D6]"
+              className="w-full max-w-xl overflow-hidden rounded-[12px] bg-[#FFFFFF] shadow-2xl border border-[#E7EAE5]"
             >
-              <div className="flex items-center gap-3 border-b border-[#E4E0D6] px-4 py-3.5">
-                <Search className="h-5 w-5 text-[#5B6B63]" />
+              <div className="flex items-center gap-3 border-b border-[#E7EAE5] px-4 py-3.5">
+                <Search className="h-5 w-5 text-[#59635F]" />
                 <input
                   type="text"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search branches, curricula (CBSE, ICSE, IGCSE), admissions..."
-                  className="w-full bg-transparent text-sm text-[#14211B] placeholder-[#5B6B63] focus:outline-none"
+                  className="w-full bg-transparent text-sm text-[#172B2A] placeholder-[#59635F] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Close search"
-                  className="rounded-lg p-1 text-[#5B6B63] hover:bg-[#F7F4EE] cursor-pointer"
+                  className="rounded-lg p-1 text-[#59635F] hover:bg-[#FAF8F2] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
               <div className="max-h-80 overflow-y-auto p-2">
                 {searchResults.length === 0 ? (
-                  <p className="py-8 text-center text-sm text-[#5B6B63]">
+                  <p className="py-8 text-center text-sm text-[#59635F]">
                     No matching pages found for “{searchQuery}”.
                   </p>
                 ) : (
@@ -496,11 +496,11 @@ export default function Navbar({ onOpenEnquiry }) {
                         navigate(item.path);
                         setSearchOpen(false);
                       }}
-                      className="flex w-full items-center justify-between rounded-[8px] px-3.5 py-2.5 text-left hover:bg-[#F7F4EE] transition-colors cursor-pointer"
+                      className="flex w-full items-center justify-between rounded-[8px] px-3.5 py-2.5 text-left hover:bg-[#FAF8F2] transition-colors cursor-pointer"
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#14211B]">{item.title}</p>
-                        <p className="text-xs text-[#5B6B63]">{item.subtitle}</p>
+                        <p className="text-sm font-semibold text-[#172B2A]">{item.title}</p>
+                        <p className="text-xs text-[#59635F]">{item.subtitle}</p>
                       </div>
                       <ArrowRight className="h-4 w-4 text-[#C8202F]" />
                     </button>

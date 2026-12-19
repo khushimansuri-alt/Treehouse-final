@@ -33,8 +33,8 @@ export default function BrochureModal({ open, onClose, onToast }) {
     <Modal open={open} onClose={onClose} title="Download Prospectus & Fee Structure" maxWidth="max-w-md">
       {ready ? (
         <div className="text-center py-4 space-y-4">
-          <CheckCircle2 className="mx-auto h-10 w-10 text-[#0F3D2E]" />
-          <p className="text-sm text-[#5B6B63]">
+          <CheckCircle2 className="mx-auto h-10 w-10 text-[#064E3B]" />
+          <p className="text-sm text-[#59635F]">
             Thank you, <strong>{form.name}</strong>. Your campus brochure &amp; fee structure link is ready:
           </p>
           <a
@@ -55,7 +55,7 @@ export default function BrochureModal({ open, onClose, onToast }) {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Parent Name *"
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A]"
           />
           <input
             type="tel"
@@ -64,13 +64,13 @@ export default function BrochureModal({ open, onClose, onToast }) {
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             placeholder="10-digit Mobile Number *"
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A]"
           />
           <select
             required
             value={form.campus}
             onChange={(e) => setForm({ ...form, campus: e.target.value })}
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A]"
           >
             <option value="">Select Campus *</option>
             {BRANCHES.map((b) => (

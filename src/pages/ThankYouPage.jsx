@@ -9,11 +9,11 @@ export default function ThankYouPage() {
   });
 
   return (
-    <section className="section-pad bg-[#F7F4EE] min-h-[60vh] flex items-center">
+    <section className="section-pad bg-[#FAF8F2] min-h-[60vh] flex items-center">
       <div className="container-site text-center max-w-xl mx-auto space-y-5">
-        <CheckCircle2 className="mx-auto h-14 w-14 text-[#0F3D2E]" />
-        <h1 className="text-fluid-hero text-[#14211B]">Thank You!</h1>
-        <p className="text-base text-[#5B6B63]">
+        <CheckCircle2 className="mx-auto h-14 w-14 text-[#064E3B]" />
+        <h1 className="text-fluid-hero text-[#172B2A]">Thank You!</h1>
+        <p className="text-base text-[#59635F]">
           Your admission enquiry has been received. Our campus admissions counsellor will call you within 1 working day.
         </p>
         <div className="pt-2">

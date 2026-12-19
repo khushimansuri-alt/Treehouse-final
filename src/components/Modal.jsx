@@ -58,7 +58,7 @@ export default function Modal({ open, onClose, title, children, maxWidth = 'max-
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0F3D2E]/80 p-4 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#064E3B]/80 p-4 backdrop-blur-sm overflow-y-auto"
         >
           <motion.div
             ref={containerRef}
@@ -67,15 +67,15 @@ export default function Modal({ open, onClose, title, children, maxWidth = 'max-
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-[12px] bg-[#FFFFFF] p-6 sm:p-7 shadow-2xl border border-[#E4E0D6]`}
+            className={`relative w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-[12px] bg-[#FFFFFF] p-6 sm:p-7 shadow-2xl border border-[#E7EAE5]`}
           >
-            <div className="flex items-center justify-between border-b border-[#E4E0D6] pb-3.5 mb-5">
-              <h2 className="font-display text-fluid-h3 text-[#14211B]">{title}</h2>
+            <div className="flex items-center justify-between border-b border-[#E7EAE5] pb-3.5 mb-5">
+              <h2 className="font-display text-fluid-h3 text-[#172B2A]">{title}</h2>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={`Close ${title}`}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E4E0D6] text-[#5B6B63] hover:bg-[#F7F4EE] hover:text-[#14211B] transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E7EAE5] text-[#59635F] hover:bg-[#FAF8F2] hover:text-[#172B2A] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

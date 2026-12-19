@@ -51,7 +51,7 @@ export default function SocialLinks({ variant = 'dark', size = 'md' }) {
   const baseTone =
     variant === 'dark'
       ? 'border-white/25 text-white/90'
-      : 'border-[#E4E0D6] text-[#14211B] bg-white';
+      : 'border-[#E7EAE5] text-[#172B2A] bg-white';
 
   return (
     <div className="flex flex-wrap items-center gap-2.5">

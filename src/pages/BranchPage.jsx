@@ -89,7 +89,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
   return (
     <div>
       {/* 1. BRANCH HERO */}
-      <section className="relative overflow-hidden bg-[#0F3D2E] text-white py-14 md:py-20">
+      <section className="relative overflow-hidden bg-[#064E3B] text-white py-14 md:py-20">
         <img
           src={branch.cardImage}
           alt={branch.name}
@@ -97,7 +97,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0F3D2E]/80 via-[#0F3D2E]/45 to-[#0F3D2E]/20"
+          className="absolute inset-0 bg-gradient-to-r from-[#064E3B]/80 via-[#064E3B]/45 to-[#064E3B]/20"
         />
 
         <div className="relative container-site">
@@ -106,10 +106,10 @@ export default function BranchPage({ onOpenVisit, onToast }) {
             <ChevronRight className="h-3.5 w-3.5 text-white/50" />
             <span>Branches</span>
             <ChevronRight className="h-3.5 w-3.5 text-white/50" />
-            <span className="text-[#C9A24B] font-semibold">{branch.shortName}</span>
+            <span className="text-[#EAB308] font-semibold">{branch.shortName}</span>
           </nav>
 
-          <span className="inline-block rounded-full bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0F3D2E]">
+          <span className="inline-block rounded-full bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#064E3B]">
             {branch.board}
           </span>
 
@@ -129,7 +129,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
             <button
               type="button"
               onClick={() => onOpenVisit && onOpenVisit(branch.shortName)}
-              className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#0F3D2E]/50 px-6 py-3 text-[13.5px] font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#0F3D2E] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#064E3B]/50 px-6 py-3 text-[13.5px] font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#064E3B] transition-colors cursor-pointer"
             >
               Book a Visit <ArrowRight className="h-4 w-4" />
             </button>
@@ -138,9 +138,9 @@ export default function BranchPage({ onOpenVisit, onToast }) {
       </section>
 
       {/* 2. QUICK-FACTS STRIP */}
-      <section className="bg-[#F7F4EE] border-b border-[#E4E0D6]">
+      <section className="bg-[#FAF8F2] border-b border-[#E7EAE5]">
         <div className="container-site">
-          <div className="grid grid-cols-2 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-[#E4E0D6]">
+          <div className="grid grid-cols-2 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-[#E7EAE5]">
             {[
               { label: 'Board', value: branch.board },
               { label: 'Affiliation', value: branch.affiliationNo },
@@ -149,8 +149,8 @@ export default function BranchPage({ onOpenVisit, onToast }) {
               { label: 'Phone', value: branch.phones[0] },
             ].map((fact) => (
               <div key={fact.label} className="py-4 md:px-5 first:pl-0">
-                <p className="eyebrow text-[#5B6B63]">{fact.label}</p>
-                <p className="mt-0.5 text-sm font-semibold text-[#14211B]">{fact.value}</p>
+                <p className="eyebrow text-[#59635F]">{fact.label}</p>
+                <p className="mt-0.5 text-sm font-semibold text-[#172B2A]">{fact.value}</p>
               </div>
             ))}
           </div>
@@ -158,7 +158,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
       </section>
 
       {/* 3. STICKY UNDERLINE TAB BAR */}
-      <div className="sticky top-[66px] z-30 bg-[#FFFFFF] border-b border-[#E4E0D6]">
+      <div className="sticky top-[66px] z-30 bg-[#FFFFFF] border-b border-[#E7EAE5]">
         <div className="container-site">
           <div className="flex items-center gap-6 overflow-x-auto no-scrollbar">
             {tabs.map((tab) => {
@@ -171,7 +171,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                   className={`shrink-0 py-3.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
                     isActive
                       ? 'border-[#C8202F] text-[#C8202F]'
-                      : 'border-transparent text-[#5B6B63] hover:text-[#14211B]'
+                      : 'border-transparent text-[#59635F] hover:text-[#172B2A]'
                   }`}
                 >
                   {tab.label}
@@ -183,7 +183,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                 href={branch.disclosures[0].url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-auto shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0F3D2E] hover:text-[#C8202F] py-3"
+                className="ml-auto shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#064E3B] hover:text-[#C8202F] py-3"
               >
                 <FileText className="h-3.5 w-3.5" />
                 Mandatory Disclosure
@@ -208,14 +208,14 @@ export default function BranchPage({ onOpenVisit, onToast }) {
               >
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
                   <div className="lg:col-span-6 space-y-4">
-                    <span className="eyebrow text-[#C9A24B] block">{branch.affiliationNo}</span>
-                    <h2 className="text-fluid-h2 text-[#14211B]">About {branch.shortName}</h2>
-                    <p className="text-[15px] text-[#5B6B63] max-w-[54ch]">
+                    <span className="eyebrow text-[#EAB308] block">{branch.affiliationNo}</span>
+                    <h2 className="text-fluid-h2 text-[#172B2A]">About {branch.shortName}</h2>
+                    <p className="text-[15px] text-[#59635F] max-w-[54ch]">
                       {branch.aboutParagraphs[0]}
                     </p>
                   </div>
                   <div className="lg:col-span-6">
-                    <div className="overflow-hidden rounded-[12px] aspect-[4/3] bg-[#F7F4EE]">
+                    <div className="overflow-hidden rounded-[12px] aspect-[4/3] bg-[#FAF8F2]">
                       <img
                         src={branch.aboutImage || branch.cardImage}
                         alt={branch.name}
@@ -226,21 +226,21 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                 </div>
 
                 {/* Principal's Message Excerpt Card opening Modal */}
-                <div className="rounded-[12px] bg-[#F7F4EE] p-7 border border-[#E4E0D6]">
+                <div className="rounded-[12px] bg-[#FAF8F2] p-7 border border-[#E7EAE5]">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0F3D2E] text-white">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#064E3B] text-white">
                       <UserCheck className="h-6 w-6" />
                     </div>
                     <div className="flex-1 space-y-1.5">
                       <span className="eyebrow text-[#C8202F] block">Principal’s Desk</span>
-                      <h3 className="text-fluid-h3 text-[#14211B]">Principal, {branch.shortName}</h3>
-                      <p className="text-[14.5px] text-[#5B6B63] max-w-[60ch] line-clamp-2">
+                      <h3 className="text-fluid-h3 text-[#172B2A]">Principal, {branch.shortName}</h3>
+                      <p className="text-[14.5px] text-[#59635F] max-w-[60ch] line-clamp-2">
                         {branch.principalMessage[0]}
                       </p>
                       <button
                         type="button"
                         onClick={() => setPrincipalModalOpen(true)}
-                        className="inline-flex items-center gap-1 pt-1 text-[13.5px] font-semibold text-[#C8202F] hover:text-[#0F3D2E] cursor-pointer"
+                        className="inline-flex items-center gap-1 pt-1 text-[13.5px] font-semibold text-[#C8202F] hover:text-[#064E3B] cursor-pointer"
                       >
                         Read full message <ArrowRight className="h-3.5 w-3.5" />
                       </button>
@@ -250,7 +250,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
 
                 {branch.disclosures.length > 0 && (
                   <div>
-                    <h3 className="text-fluid-h3 text-[#14211B] mb-4">
+                    <h3 className="text-fluid-h3 text-[#172B2A] mb-4">
                       Mandatory Public Disclosure Documents
                     </h3>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -260,7 +260,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                           href={doc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between gap-3 rounded-[12px] bg-[#F7F4EE] px-4 py-3 text-sm font-semibold text-[#14211B] border border-[#E4E0D6] hover:border-[#0F3D2E] transition-colors"
+                          className="flex items-center justify-between gap-3 rounded-[12px] bg-[#FAF8F2] px-4 py-3 text-sm font-semibold text-[#172B2A] border border-[#E7EAE5] hover:border-[#064E3B] transition-colors"
                         >
                           <span className="truncate">{doc.label}</span>
                           <ExternalLink className="h-4 w-4 shrink-0 text-[#C8202F]" />
@@ -281,18 +281,18 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                 exit={{ opacity: 0, y: -8 }}
                 className="max-w-3xl"
               >
-                <div className="rounded-[12px] bg-[#F7F4EE] p-7 sm:p-10 border border-[#E4E0D6] space-y-5">
+                <div className="rounded-[12px] bg-[#FAF8F2] p-7 sm:p-10 border border-[#E7EAE5] space-y-5">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0F3D2E] text-white">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#064E3B] text-white">
                       <UserCheck className="h-6 w-6" />
                     </div>
                     <div>
                       <span className="eyebrow text-[#C8202F] block">Message from the Principal</span>
-                      <h2 className="text-fluid-h2 text-[#14211B]">{branch.name}</h2>
+                      <h2 className="text-fluid-h2 text-[#172B2A]">{branch.name}</h2>
                     </div>
                   </div>
 
-                  <div className="space-y-4 text-[15px] text-[#14211B] max-w-[60ch]">
+                  <div className="space-y-4 text-[15px] text-[#172B2A] max-w-[60ch]">
                     {branch.principalMessage.map((para, i) => (
                       <p key={i}>{para}</p>
                     ))}
@@ -311,19 +311,19 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                 className="space-y-8"
               >
                 <div>
-                  <span className="eyebrow text-[#C9A24B] block">Co-Curricular Life</span>
-                  <h2 className="mt-1.5 text-fluid-h2 text-[#14211B]">
+                  <span className="eyebrow text-[#EAB308] block">Co-Curricular Life</span>
+                  <h2 className="mt-1.5 text-fluid-h2 text-[#172B2A]">
                     20+ Biweekly Activity Clubs
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-fluid-h3 text-[#14211B] mb-3">Active Clubs</h3>
+                  <h3 className="text-fluid-h3 text-[#172B2A] mb-3">Active Clubs</h3>
                   <div className="flex flex-wrap gap-2">
                     {COMMON_CLUBS.active.map((club) => (
                       <span
                         key={club}
-                        className="rounded-full bg-[#F7F4EE] px-4 py-1.5 text-xs font-semibold text-[#14211B] border border-[#E4E0D6]"
+                        className="rounded-full bg-[#FAF8F2] px-4 py-1.5 text-xs font-semibold text-[#172B2A] border border-[#E7EAE5]"
                       >
                         {club}
                       </span>
@@ -332,12 +332,12 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                 </div>
 
                 <div>
-                  <h3 className="text-fluid-h3 text-[#14211B] mb-3">Upcoming Clubs</h3>
+                  <h3 className="text-fluid-h3 text-[#172B2A] mb-3">Upcoming Clubs</h3>
                   <div className="flex flex-wrap gap-2">
                     {COMMON_CLUBS.upcoming.map((club) => (
                       <span
                         key={club}
-                        className="rounded-full bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#5B6B63] border border-[#E4E0D6]"
+                        className="rounded-full bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#59635F] border border-[#E7EAE5]"
                       >
                         {club}
                       </span>
@@ -358,10 +358,10 @@ export default function BranchPage({ onOpenVisit, onToast }) {
               >
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {FACILITY_ITEMS.map((fac) => (
-                    <div key={fac.title} className="rounded-[12px] bg-[#F7F4EE] p-5 border border-[#E4E0D6]">
-                      <fac.icon className="h-5 w-5 text-[#0F3D2E] mb-3" strokeWidth={1.75} />
-                      <h3 className="text-fluid-h3 text-[#14211B]">{fac.title}</h3>
-                      <p className="mt-1 text-sm text-[#5B6B63]">{fac.desc}</p>
+                    <div key={fac.title} className="rounded-[12px] bg-[#FAF8F2] p-5 border border-[#E7EAE5]">
+                      <fac.icon className="h-5 w-5 text-[#064E3B] mb-3" strokeWidth={1.75} />
+                      <h3 className="text-fluid-h3 text-[#172B2A]">{fac.title}</h3>
+                      <p className="mt-1 text-sm text-[#59635F]">{fac.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -372,7 +372,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                       key={i}
                       type="button"
                       onClick={() => setLightbox(img)}
-                      className="group relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[#F7F4EE] cursor-pointer"
+                      className="group relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[#FAF8F2] cursor-pointer"
                     >
                       <img
                         src={img}
@@ -380,7 +380,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#0F3D2E]/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute inset-0 flex items-center justify-center bg-[#064E3B]/40 opacity-0 group-hover:opacity-100 transition-opacity">
                         <ZoomIn className="h-6 w-6 text-white" />
                       </div>
                     </button>
@@ -402,7 +402,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                   {branch.galleryEvents.map((ev) => (
                     <span
                       key={ev}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F4EE] px-4 py-1.5 text-xs font-semibold text-[#14211B] border border-[#E4E0D6]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F2] px-4 py-1.5 text-xs font-semibold text-[#172B2A] border border-[#E7EAE5]"
                     >
                       <Calendar className="h-3.5 w-3.5 text-[#C8202F]" />
                       {ev}
@@ -416,7 +416,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                       key={i}
                       type="button"
                       onClick={() => setLightbox(img)}
-                      className="group relative aspect-[3/2] overflow-hidden rounded-[12px] bg-[#F7F4EE] cursor-pointer block"
+                      className="group relative aspect-[3/2] overflow-hidden rounded-[12px] bg-[#FAF8F2] cursor-pointer block"
                     >
                       <img
                         src={img}
@@ -424,7 +424,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#0F3D2E]/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute inset-0 flex items-center justify-center bg-[#064E3B]/40 opacity-0 group-hover:opacity-100 transition-opacity">
                         <ZoomIn className="h-6 w-6 text-white" />
                       </div>
                     </button>
@@ -444,10 +444,10 @@ export default function BranchPage({ onOpenVisit, onToast }) {
               >
                 {branch.videos.map((v) => (
                   <div key={v.title} className="space-y-2">
-                    <div className="aspect-video overflow-hidden rounded-[12px] bg-[#0F3D2E]">
+                    <div className="aspect-video overflow-hidden rounded-[12px] bg-[#064E3B]">
                       <iframe src={v.embedUrl} title={v.title} className="h-full w-full" allowFullScreen />
                     </div>
-                    <p className="text-fluid-h3 text-[#14211B] flex items-center gap-2">
+                    <p className="text-fluid-h3 text-[#172B2A] flex items-center gap-2">
                       <Video className="h-4 w-4 text-[#C8202F]" />
                       {v.title}
                     </p>
@@ -482,22 +482,22 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                 </div>
 
                 <div className="lg:col-span-5 space-y-5">
-                  <div className="rounded-[12px] bg-[#0F3D2E] p-6 text-white space-y-4">
-                    <span className="eyebrow text-[#C9A24B] block">Campus Office</span>
+                  <div className="rounded-[12px] bg-[#064E3B] p-6 text-white space-y-4">
+                    <span className="eyebrow text-[#EAB308] block">Campus Office</span>
                     <h3 className="text-fluid-h3 text-white">{branch.name}</h3>
                     <div className="space-y-2.5 text-sm text-white/85">
                       <p className="flex items-start gap-2.5">
-                        <MapPin className="h-4 w-4 text-[#C9A24B] shrink-0 mt-1" />
+                        <MapPin className="h-4 w-4 text-[#EAB308] shrink-0 mt-1" />
                         <span>{branch.address}</span>
                       </p>
                       <p className="flex items-center gap-2.5">
-                        <Mail className="h-4 w-4 text-[#C9A24B] shrink-0" />
+                        <Mail className="h-4 w-4 text-[#EAB308] shrink-0" />
                         <a href={`mailto:${branch.email}`} className="hover:underline break-all">
                           {branch.email}
                         </a>
                       </p>
                       <p className="flex items-center gap-2.5">
-                        <Phone className="h-4 w-4 text-[#C9A24B] shrink-0" />
+                        <Phone className="h-4 w-4 text-[#EAB308] shrink-0" />
                         <span>{branch.phones.join(' / ')}</span>
                       </p>
                     </div>
@@ -506,7 +506,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
                     </div>
                   </div>
 
-                  <div className="overflow-hidden rounded-[12px] border border-[#E4E0D6] aspect-[4/3] bg-[#F7F4EE]">
+                  <div className="overflow-hidden rounded-[12px] border border-[#E7EAE5] aspect-[4/3] bg-[#FAF8F2]">
                     <iframe
                       title={`${branch.name} Location Map`}
                       src={`https://maps.google.com/maps?q=${encodeURIComponent(branch.mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
@@ -528,7 +528,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
         title={`Principal’s Desk — ${branch.shortName}`}
         maxWidth="max-w-2xl"
       >
-        <div className="space-y-4 text-[15px] text-[#5B6B63] leading-relaxed">
+        <div className="space-y-4 text-[15px] text-[#59635F] leading-relaxed">
           {branch.principalMessage.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
@@ -543,7 +543,7 @@ export default function BranchPage({ onOpenVisit, onToast }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0F3D2E]/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#064E3B]/90 p-4 backdrop-blur-sm"
           >
             <button
               type="button"

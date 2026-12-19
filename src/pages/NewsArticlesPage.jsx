@@ -28,19 +28,19 @@ export default function NewsArticlesPage() {
       />
 
       <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-24">
+        <div className="container-site space-y-24">
           {/* Media & Blog Mentions — Editorial Index */}
           <div>
             <Reveal className="mb-10">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#B41E2D]">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#C8202F]">
                 Media &amp; Blog Mentions
               </span>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#0F231C]">
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#0B3D35]">
                 Featured Press &amp; Broadcasts
               </h2>
             </Reveal>
 
-            <div className="divide-y divide-[#EAE4D8] border-y border-[#EAE4D8]">
+            <div className="divide-y divide-[#E7EAE5] border-y border-[#E7EAE5]">
               {NEWS_DATA.mediaMentions.map((item, idx) => (
                 <Reveal key={item.title} delay={idx * 0.04}>
                   <a
@@ -50,21 +50,21 @@ export default function NewsArticlesPage() {
                     className="group grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-center hover:bg-white/70 px-3 transition-colors"
                   >
                     <div className="md:col-span-3">
-                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#B41E2D]">
+                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#C8202F]">
                         {item.tag}
                       </span>
-                      <p className="mt-1 text-sm font-semibold text-[#0F231C]">{item.outlet}</p>
+                      <p className="mt-1 text-sm font-semibold text-[#0B3D35]">{item.outlet}</p>
                     </div>
                     <div className="md:col-span-5">
-                      <h3 className="font-display text-2xl font-semibold text-[#0F231C] group-hover:text-[#B41E2D] transition-colors">
+                      <h3 className="font-display text-2xl font-semibold text-[#0B3D35] group-hover:text-[#C8202F] transition-colors">
                         {item.title}
                       </h3>
                     </div>
                     <div className="md:col-span-3">
-                      <p className="text-sm text-[#5B635E] leading-relaxed">{item.summary}</p>
+                      <p className="text-sm text-[#59635F] leading-relaxed">{item.summary}</p>
                     </div>
                     <div className="md:col-span-1 flex md:justify-end">
-                      <ExternalLink className="h-4 w-4 text-[#0F231C] group-hover:text-[#B41E2D]" />
+                      <ExternalLink className="h-4 w-4 text-[#0B3D35] group-hover:text-[#C8202F]" />
                     </div>
                   </a>
                 </Reveal>
@@ -76,14 +76,14 @@ export default function NewsArticlesPage() {
           <div>
             <Reveal className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#B41E2D]">
+                <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#C8202F]">
                   Print Archive
                 </span>
-                <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#0F231C]">
+                <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#0B3D35]">
                   Newspaper Clippings
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5B635E]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#59635F]">
                 <Newspaper className="h-4 w-4" /> Click any clipping to enlarge
               </span>
             </Reveal>
@@ -94,7 +94,7 @@ export default function NewsArticlesPage() {
                   <button
                     type="button"
                     onClick={() => setLightboxImg(src)}
-                    className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EAE4D8] cursor-pointer"
+                    className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#E7EAE5] cursor-pointer"
                   >
                     <img
                       src={src}
@@ -102,7 +102,7 @@ export default function NewsArticlesPage() {
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 flex items-center justify-center bg-[#091712]/45 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#06342A]/45 opacity-0 group-hover:opacity-100 transition-opacity">
                       <ZoomIn className="h-7 w-7 text-white" />
                     </div>
                   </button>
@@ -121,7 +121,7 @@ export default function NewsArticlesPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxImg(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#091712]/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#06342A]/90 p-4 backdrop-blur-sm"
           >
             <button
               type="button"

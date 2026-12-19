@@ -81,8 +81,8 @@ function AutoPopupManager({ onTrigger }) {
 
 function PageFallback() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-[#F7F4EE]">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0F3D2E] border-t-transparent" />
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#FAF8F2]">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#064E3B] border-t-transparent" />
     </div>
   );
 }
@@ -129,7 +129,7 @@ export default function App() {
         <AutoPopupManager onTrigger={() => setEnquiryOpen(true)} />
         <Toast toast={toast} onDismiss={() => setToast(null)} />
 
-        <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#14211B]">
+        <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#172B2A]">
           <Navbar onOpenEnquiry={() => setEnquiryOpen(true)} />
           <main className="flex-1">
             <Suspense fallback={<PageFallback />}>

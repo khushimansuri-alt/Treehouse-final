@@ -50,7 +50,7 @@ export default function FloatingActions({ onOpenEnquiry }) {
               exit={{ opacity: 0, scale: 0.85, y: 10 }}
               onClick={scrollToTop}
               aria-label="Scroll to top"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F3D2E] text-white shadow-lg ring-1 ring-white/20 hover:bg-[#C8202F] transition-colors cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#064E3B] text-white shadow-lg ring-1 ring-white/20 hover:bg-[#C8202F] transition-colors cursor-pointer"
             >
               <ArrowUp className="h-4 w-4" />
             </motion.button>
@@ -59,10 +59,10 @@ export default function FloatingActions({ onOpenEnquiry }) {
       </div>
 
       {/* Mobile Sticky Bottom Bar: Call | WhatsApp | Enquire */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 grid grid-cols-3 border-t border-[#E4E0D6] bg-white shadow-[0_-4px_20px_rgba(15,61,46,0.08)]">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 grid grid-cols-3 border-t border-[#E7EAE5] bg-white shadow-[0_-4px_20px_rgba(15,61,46,0.08)]">
         <a
           href="tel:+918291116885"
-          className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-semibold text-[#0F3D2E] hover:bg-[#F7F4EE]"
+          className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-semibold text-[#064E3B] hover:bg-[#FAF8F2]"
         >
           <Phone className="h-4 w-4 text-[#C8202F]" />
           <span>Call</span>
@@ -71,7 +71,7 @@ export default function FloatingActions({ onOpenEnquiry }) {
           href={`https://wa.me/${SITE_ASSETS.whatsappNumber}?text=Hello%20Tree%20House%20High%20School%2C%20I%20would%20like%20to%20enquire%20about%20admissions.`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 border-x border-[#E4E0D6] py-3.5 text-xs font-semibold text-[#0F3D2E] hover:bg-[#F7F4EE]"
+          className="flex items-center justify-center gap-1.5 border-x border-[#E7EAE5] py-3.5 text-xs font-semibold text-[#064E3B] hover:bg-[#FAF8F2]"
         >
           <FaWhatsapp className="h-4 w-4 text-[#25D366]" />
           <span>WhatsApp</span>

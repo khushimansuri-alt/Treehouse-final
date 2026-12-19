@@ -4,18 +4,18 @@ import { ChevronRight } from 'lucide-react';
 
 export default function PageHero({ badge, title, subtitle, breadcrumbs = [], image }) {
   return (
-    <section className="relative overflow-hidden bg-[#0F231C] text-white pt-16 pb-20 md:pt-24 md:pb-28">
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#0B3D35] to-[#06342A] text-white pt-14 pb-18 md:pt-20 md:pb-24">
       {image && (
         <>
           <img
             src={image}
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover opacity-30 scale-105"
+            className="absolute inset-0 h-full w-full object-cover opacity-25 scale-105"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#091712] via-[#0F231C]/80 to-[#0F231C]/65"
+            className="absolute inset-0 bg-gradient-to-r from-[#064E3B]/95 via-[#0B3D35]/85 to-[#064E3B]/70"
           />
         </>
       )}
@@ -24,20 +24,20 @@ export default function PageHero({ badge, title, subtitle, breadcrumbs = [], ima
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[#B41E2D]/20 blur-3xl"
+            className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[#16845B]/25 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#C9933B]/15 blur-3xl"
+            className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#EAB308]/12 blur-3xl"
           />
         </>
       )}
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative container-site">
         {breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/65"
+            className="mb-5 flex flex-wrap items-center gap-1.5 text-[12.5px] font-medium text-white/70"
           >
             <Link to="/" className="hover:text-white transition-colors">
               Home
@@ -50,7 +50,7 @@ export default function PageHero({ badge, title, subtitle, breadcrumbs = [], ima
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-[#E6C07B]">{crumb.label}</span>
+                  <span className="text-[#EAB308]">{crumb.label}</span>
                 )}
               </span>
             ))}
@@ -58,31 +58,32 @@ export default function PageHero({ badge, title, subtitle, breadcrumbs = [], ima
         )}
 
         {badge && (
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#E6C07B]"
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2.5"
           >
-            {badge}
-          </motion.span>
+            <span className="h-[2px] w-6 rounded-full bg-[#EAB308]" />
+            <span className="eyebrow text-[#EAB308]">{badge}</span>
+          </motion.div>
         )}
 
         <motion.h1
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white max-w-4xl leading-[1.06]"
+          transition={{ duration: 0.5, delay: 0.06 }}
+          className="mt-3 text-fluid-hero text-white max-w-4xl"
         >
           {title}
         </motion.h1>
 
         {subtitle && (
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16 }}
-            className="mt-5 max-w-2xl text-base sm:text-lg text-white/80 leading-relaxed"
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="mt-4 max-w-2xl text-[15.5px] sm:text-[17px] text-white/85 leading-relaxed"
           >
             {subtitle}
           </motion.p>

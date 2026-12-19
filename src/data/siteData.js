@@ -45,33 +45,36 @@ export const NAV_ITEMS = [
 export const HERO_SLIDES = [
   {
     id: 1,
-    badge: 'Admissions Open • Academic Year 2027 – 28',
-    headline: 'Where Curiosity Takes Root & Excellence Takes Flight.',
-    quote: '“Learning with PLAY.”',
-    author: 'Rajesh Bhatia, Founder, TreeHouse Education',
+    eyebrow: 'A NURTURING LEARNING ENVIRONMENT',
+    badge: 'Admissions 2027–28',
+    headlinePrefix: 'Roots to Grow, and ',
+    headlineHighlight: 'Wings to Fly.',
     subtitle:
-      'Nurturing confident, joyful, and future-ready learners across Mumbai, Pune, and Vadodara since 1993.',
-    image: '/assets/hero/campus-students-main.webp',
+      'A CBSE school focused on academic excellence, character building and holistic development.',
+    image: '/assets/hero/hero-slide-1.jpg',
+    imageAlt: 'Smiling TreeHouse High School students in uniform on campus',
   },
   {
     id: 2,
-    badge: 'Mira Education Trust • Est. 1993',
-    headline: 'Spirit of the East, Scientific Temper of the West.',
-    quote: '“UNIQUE, each one of us!”',
-    author: 'Rajesh Bhatia, Founder, TreeHouse Education',
+    eyebrow: 'ACADEMIC EXCELLENCE • NURSERY TO GRADE XII',
+    badge: 'Academic Excellence',
+    headlinePrefix: 'Building Bright Minds for a ',
+    headlineHighlight: 'Better Tomorrow.',
     subtitle:
-      'Integral education across CBSE, ICSE, IGCSE, and GSEB boards — cultivating Knowledge, Ananda, and Existence.',
-    image: '/assets/campuses/karvenagar-icse.jpg',
+      'Empowering learners through the CBSE curriculum, experienced mentors, smart classrooms, and consistent board achievements.',
+    image: '/assets/hero/hero-slide-2.jpg',
+    imageAlt: 'Student and teacher collaborating on a STEM project in a modern classroom',
   },
   {
     id: 3,
-    badge: '7 Campuses Across Maharashtra & Gujarat',
-    headline: 'Roots to Grow, and Wings to Fly.',
-    quote: '“Quality education with world-class infrastructure.”',
-    author: 'Mira Education Trust',
+    eyebrow: 'BEYOND ACADEMICS • SPORTS, ARTS & CLUBS',
+    badge: 'Beyond Academics',
+    headlinePrefix: 'Discover, Learn, ',
+    headlineHighlight: 'Explore & Achieve.',
     subtitle:
-      '24×7 CCTV safety, 20+ biweekly activity clubs, open sports grounds, and dedicated faculty mentorship.',
-    image: '/assets/campuses/kondhwa-igcse.jpg',
+      'Inspiring creativity, teamwork, and confidence with 20+ biweekly activity clubs, sports grounds, robotics, and performing arts.',
+    image: '/assets/hero/hero-slide-3.jpg',
+    imageAlt: 'Students celebrating sports and robotics achievements on the school ground',
   },
 ];
 
@@ -437,10 +440,10 @@ export const NEWS_DATA = {
 };
 
 export const FACILITIES_TILES = [
-  { label: 'Smart Classrooms', image: '/assets/facilities/virar-1.webp' },
-  { label: 'Science Labs', image: '/assets/facilities/karvenagar-1.webp' },
-  { label: 'Computer Lab', image: '/assets/facilities/baroda-1.webp' },
-  { label: 'Library & Reading', image: '/assets/facilities/kondhwa-1.webp' },
+  { label: 'Smart Classrooms', image: '/assets/hero/hero-slide-2.jpg' },
+  { label: 'Science Labs', image: '/assets/facilities/science-lab.jpg' },
+  { label: 'Computer Lab', image: '/assets/facilities/computer-lab.jpg' },
+  { label: 'Library & Reading', image: '/assets/hero/school-life-wide.webp' },
   { label: 'Sports & Grounds', image: '/assets/gallery/kondhwa-yoga-day.jpeg' },
   { label: 'Music & Dance', image: '/assets/gallery/virar-founders-day.webp' },
   { label: 'Art & Craft Studio', image: '/assets/gallery/baroda-cbse-matki.webp' },

@@ -24,7 +24,7 @@ export default function EnquiryDrawer({ open, onClose }) {
           role="dialog"
           aria-modal="true"
           aria-label="Admission Enquiry Drawer"
-          className="fixed inset-0 z-[60] flex justify-end bg-[#091712]/75 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex justify-end bg-[#06342A]/75 backdrop-blur-sm"
         >
           <motion.div
             initial={{ x: '100%' }}
@@ -32,7 +32,7 @@ export default function EnquiryDrawer({ open, onClose }) {
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 280 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative h-full w-full max-w-xl overflow-y-auto bg-[#F7F4EE] p-5 sm:p-8 shadow-2xl"
+            className="relative h-full w-full max-w-xl overflow-y-auto bg-[#FAF8F2] p-5 sm:p-8 shadow-2xl"
           >
             <div className="mb-4 flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#B41E2D]">
@@ -42,7 +42,7 @@ export default function EnquiryDrawer({ open, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close enquiry drawer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#EAE4D8] text-[#0F231C] hover:bg-[#0F231C] hover:text-white transition-colors cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#EAE4D8] text-[#0B3D35] hover:bg-[#0B3D35] hover:text-white transition-colors cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>

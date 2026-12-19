@@ -42,9 +42,9 @@ export default function VisitModal({ open, onClose, defaultBranch = '', onToast 
     <Modal open={open} onClose={onClose} title="Book a Campus Visit" maxWidth="max-w-md">
       {done ? (
         <div className="text-center py-4 space-y-3">
-          <CheckCircle2 className="mx-auto h-10 w-10 text-[#0F3D2E]" />
-          <p className="font-semibold text-base text-[#14211B]">Visit Request Confirmed</p>
-          <p className="text-sm text-[#5B6B63]">
+          <CheckCircle2 className="mx-auto h-10 w-10 text-[#064E3B]" />
+          <p className="font-semibold text-base text-[#172B2A]">Visit Request Confirmed</p>
+          <p className="text-sm text-[#59635F]">
             Our campus coordinator will confirm your {form.date} ({form.slot}) visit on {form.phone}.
           </p>
           <button
@@ -53,7 +53,7 @@ export default function VisitModal({ open, onClose, defaultBranch = '', onToast 
               setDone(false);
               onClose();
             }}
-            className="rounded-full bg-[#0F3D2E] px-6 py-2.5 text-[13.5px] font-semibold text-white cursor-pointer"
+            className="rounded-full bg-[#064E3B] px-6 py-2.5 text-[13.5px] font-semibold text-white cursor-pointer"
           >
             Done
           </button>
@@ -64,7 +64,7 @@ export default function VisitModal({ open, onClose, defaultBranch = '', onToast 
             required
             value={form.campus}
             onChange={(e) => setForm({ ...form, campus: e.target.value })}
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A]"
           >
             <option value="">Select Campus *</option>
             {BRANCHES.map((b) => (
@@ -75,7 +75,7 @@ export default function VisitModal({ open, onClose, defaultBranch = '', onToast 
           </select>
 
           <div>
-            <label className="block text-xs font-semibold text-[#14211B] mb-1">
+            <label className="block text-xs font-semibold text-[#172B2A] mb-1">
               Preferred Date *
             </label>
             <input
@@ -84,12 +84,12 @@ export default function VisitModal({ open, onClose, defaultBranch = '', onToast 
               min={TODAY}
               value={form.date}
               onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
+              className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#14211B] mb-1.5">
+            <label className="block text-xs font-semibold text-[#172B2A] mb-1.5">
               Time Slot *
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -100,8 +100,8 @@ export default function VisitModal({ open, onClose, defaultBranch = '', onToast 
                   onClick={() => setForm({ ...form, slot })}
                   className={`rounded-full py-2 text-xs font-semibold border transition-colors cursor-pointer ${
                     form.slot === slot
-                      ? 'bg-[#0F3D2E] text-white border-[#0F3D2E]'
-                      : 'bg-[#F7F4EE] text-[#14211B] border-[#E4E0D6]'
+                      ? 'bg-[#064E3B] text-white border-[#064E3B]'
+                      : 'bg-[#FAF8F2] text-[#172B2A] border-[#E7EAE5]'
                   }`}
                 >
                   {slot}
@@ -116,7 +116,7 @@ export default function VisitModal({ open, onClose, defaultBranch = '', onToast 
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Parent Name *"
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A]"
           />
 
           <input
@@ -126,7 +126,7 @@ export default function VisitModal({ open, onClose, defaultBranch = '', onToast 
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             placeholder="10-digit Mobile Number *"
-            className="w-full rounded-[8px] border border-[#E4E0D6] bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#14211B]"
+            className="w-full rounded-[8px] border border-[#E7EAE5] bg-[#FAF8F2] px-3.5 py-2.5 text-sm text-[#172B2A]"
           />
 
           <button

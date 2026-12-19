@@ -43,31 +43,31 @@ export default function IntroductionPage() {
       />
 
       <section className="py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-24">
+        <div className="container-site space-y-24">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 items-center">
             <Reveal className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#B41E2D]">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#C8202F]">
                 Our Heritage
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#0F231C] leading-[1.08]">
+              <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#0B3D35] leading-[1.08]">
                 Spirit of the East, Scientific Temper of the West
               </h2>
-              <p className="text-base sm:text-lg text-[#5B635E] leading-relaxed">
+              <p className="text-base sm:text-lg text-[#59635F] leading-relaxed">
                 Tree House High School operates under the aegis of <strong>Mira Education Trust</strong>, established in <strong>1993</strong>. Over more than three decades, the Trust has built trusted educational institutions spanning Kindergarten through Higher Secondary grades across Maharashtra, Gujarat, and Rajasthan.
               </p>
-              <p className="text-base text-[#5B635E] leading-relaxed">
+              <p className="text-base text-[#59635F] leading-relaxed">
                 Our educational model is rooted in <em>integral education</em>—cultivating intellectual rigour alongside emotional resilience, artistic expression, and physical vitality so every student experiences learning as a source of <strong>Knowledge, Ananda, and Existence</strong>.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-6">
                 <Link
                   to="/our-aim"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0F231C] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#B41E2D] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0B3D35] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#C8202F] transition-colors"
                 >
                   Explore Our Aim <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/admission"
-                  className="text-sm font-bold text-[#0F231C] underline underline-offset-8 decoration-[#C9933B] decoration-2 hover:text-[#B41E2D]"
+                  className="text-sm font-bold text-[#0B3D35] underline underline-offset-8 decoration-[#EAB308] decoration-2 hover:text-[#C8202F]"
                 >
                   Admissions 2027 – 28
                 </Link>
@@ -76,7 +76,7 @@ export default function IntroductionPage() {
 
             <div className="lg:col-span-6">
               <ImageReveal>
-                <div className="overflow-hidden rounded-3xl shadow-xl aspect-[4/3] bg-[#EAE4D8]">
+                <div className="overflow-hidden rounded-3xl shadow-xl aspect-[4/3] bg-[#E7EAE5]">
                   <img
                     src={SITE_ASSETS.aboutImage}
                     alt="Tree House High School Introduction"
@@ -88,16 +88,16 @@ export default function IntroductionPage() {
           </div>
 
           {/* Editorial Numbered Ledger */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 border-t border-[#EAE4D8] pt-14">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 border-t border-[#E7EAE5] pt-14">
             {PILLARS.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 0.06} className="space-y-3">
-                <span className="font-display text-3xl font-semibold text-[#B41E2D]">
+                <span className="font-display text-3xl font-semibold text-[#C8202F]">
                   {item.num}
                 </span>
-                <h3 className="font-display text-2xl font-semibold text-[#0F231C]">
+                <h3 className="font-display text-2xl font-semibold text-[#0B3D35]">
                   {item.title}
                 </h3>
-                <p className="text-sm text-[#5B635E] leading-relaxed">{item.description}</p>
+                <p className="text-sm text-[#59635F] leading-relaxed">{item.description}</p>
               </Reveal>
             ))}
           </div>
